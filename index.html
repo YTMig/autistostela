@@ -28,7 +28,8 @@
   <div class="grid" id="bracket"></div>
 
 <script>
-const ROOM_ID = 'autistos-torneio-2-hub';
+const ROOM_ID = new URLSearchParams(location.search).get('room') || 'autistos-torneio-2-hub';
+let retryTimer = null;
 let audioCtx = null;
 
 function unlockAudio() {
@@ -36,11 +37,13 @@ function unlockAudio() {
   document.getElementById('unlock').style.display = 'none';
 }
 
-function playSfx(type) {
+function playSfx(type, vol = 1) {
   if (!audioCtx) return;
   const o = audioCtx.createOscillator();
   const g = audioCtx.createGain();
-  o.connect(g); g.connect(audioCtx.destination);
+  const v = audioCtx.createGain();
+  v.gain.value = vol;
+  o.connect(g); g.connect(v); v.connect(audioCtx.destination);
   const now = audioCtx.currentTime;
   if (type === 'hit') {
     o.type='square'; o.frequency.setValueAtTime(190,now); o.frequency.exponentialRampToValueAtTime(45,now+0.12);
@@ -54,13 +57,25 @@ function playSfx(type) {
   } else if (type === 'ko' || type === 'fanfare') {
     o.type='square'; o.frequency.setValueAtTime(523,now); o.frequency.setValueAtTime(659,now+0.1); o.frequency.setValueAtTime(784,now+0.2);
     g.gain.setValueAtTime(0.25,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.5); o.start(now); o.stop(now+0.5);
+  } else if (type === 'glitch') {
+    o.type='sawtooth';
+    for (let i=0;i<12;i++) o.frequency.setValueAtTime(60+Math.random()*1500, now+i*0.05);
+    g.gain.setValueAtTime(0.25,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.6); o.start(now); o.stop(now+0.6);
   }
+}
+
+function retry(peer, el, text) {
+  if (retryTimer) return;
+  document.getElementById(el).textContent = text;
+  retryTimer = setTimeout(() => { retryTimer = null; peer.destroy(); connect(); }, 3000);
 }
 
 function connect() {
   const peer = new Peer();
+  peer.on('error', () => retry(peer, 'conn', '🟡 Admin offline. Tentando de novo...'));
   peer.on('open', () => {
     const conn = peer.connect(ROOM_ID);
+    conn.on('close', () => retry(peer, 'conn', '🔴 Admin desconectado. Reconectando...'));
     conn.on('open', () => {
       document.getElementById('conn').textContent = '🟢 Conectado ao vivo via P2P';
     });
@@ -79,10 +94,7 @@ function connect() {
           `;
         });
       }
-      if (data.type === 'sfx') playSfx(data.name);
-    });
-    conn.on('close', () => {
-      document.getElementById('conn').textContent = '🔴 Desconectado do Admin. Recarregue a página quando ele abrir.';
+      if (data.type === 'sfx') playSfx(data.name, data.vol);
     });
   });
 }
