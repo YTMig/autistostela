@@ -1,1 +1,92 @@
-codigo da tela - fazendo ainda
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tela ao Vivo — Torneio 2 AA</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { background: radial-gradient(circle at top, #111936 0%, #050811 70%); color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 30px 20px; text-align: center; min-height: 100vh; }
+  h1 { color: #fbbf24; font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 6px; letter-spacing: 1px; }
+  .sub { color: #94a3b8; font-size: 14px; margin-bottom: 18px; }
+  #unlock { background: #16a34a; color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 22px; box-shadow: 0 4px 14px rgba(22,163,74,0.4); }
+  .banner { background: rgba(30,41,59,0.9); border: 2px solid #fbbf24; border-radius: 14px; padding: 20px; font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: bold; max-width: 960px; margin: 0 auto 28px; min-height: 68px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 24px rgba(251,191,36,0.15); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 1040px; margin: 0 auto; }
+  .match { background: rgba(15,23,42,0.95); border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+  .match h3 { margin: 0 0 10px; color: #38bdf8; font-size: 1.1rem; }
+  .vs { font-size: 1.05rem; font-weight: 600; }
+  .winner { margin-top: 10px; color: #4ade80; font-weight: bold; font-size: 1rem; }
+</style>
+</head>
+<body>
+  <h1>AUTISTOS ADVENTURE — TORNEIO 2</h1>
+  <div class="sub" id="conn">🟡 Conectando ao Admin P2P...</div>
+  <button id="unlock" onclick="unlockAudio()">🔊 Clique aqui para liberar o áudio da call</button>
+
+  <div class="banner" id="banner">Aguardando transmissão do Admin...</div>
+  <div class="grid" id="bracket"></div>
+
+<script>
+const ROOM_ID = 'autistos-torneio-2-hub';
+let audioCtx = null;
+
+function unlockAudio() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  document.getElementById('unlock').style.display = 'none';
+}
+
+function playSfx(type) {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.connect(g); g.connect(audioCtx.destination);
+  const now = audioCtx.currentTime;
+  if (type === 'hit') {
+    o.type='square'; o.frequency.setValueAtTime(190,now); o.frequency.exponentialRampToValueAtTime(45,now+0.12);
+    g.gain.setValueAtTime(0.3,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.12); o.start(now); o.stop(now+0.12);
+  } else if (type === 'boom') {
+    o.type='sawtooth'; o.frequency.setValueAtTime(95,now); o.frequency.exponentialRampToValueAtTime(20,now+0.45);
+    g.gain.setValueAtTime(0.4,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.45); o.start(now); o.stop(now+0.45);
+  } else if (type === 'powerup') {
+    o.type='triangle'; o.frequency.setValueAtTime(260,now); o.frequency.exponentialRampToValueAtTime(880,now+0.32);
+    g.gain.setValueAtTime(0.25,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.32); o.start(now); o.stop(now+0.32);
+  } else if (type === 'ko' || type === 'fanfare') {
+    o.type='square'; o.frequency.setValueAtTime(523,now); o.frequency.setValueAtTime(659,now+0.1); o.frequency.setValueAtTime(784,now+0.2);
+    g.gain.setValueAtTime(0.25,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.5); o.start(now); o.stop(now+0.5);
+  }
+}
+
+function connect() {
+  const peer = new Peer();
+  peer.on('open', () => {
+    const conn = peer.connect(ROOM_ID);
+    conn.on('open', () => {
+      document.getElementById('conn').textContent = '🟢 Conectado ao vivo via P2P';
+    });
+    conn.on('data', data => {
+      if (data.type === 'state') {
+        document.getElementById('banner').textContent = data.payload.message;
+        const box = document.getElementById('bracket');
+        box.innerHTML = '';
+        data.payload.matches.forEach(m => {
+          box.innerHTML += `
+            <div class="match">
+              <h3>${m.id}</h3>
+              <div class="vs">${m.a} <span style="color:#64748b">vs</span> ${m.b}</div>
+              <div class="winner">${m.winner ? '🏆 ' + m.winner : 'Em andamento'}</div>
+            </div>
+          `;
+        });
+      }
+      if (data.type === 'sfx') playSfx(data.name);
+    });
+    conn.on('close', () => {
+      document.getElementById('conn').textContent = '🔴 Desconectado do Admin. Recarregue a página quando ele abrir.';
+    });
+  });
+}
+connect();
+</script>
+</body>
+</html>
