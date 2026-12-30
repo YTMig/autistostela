@@ -27,11 +27,17 @@
     --red: #ef4444;
     --purple: #a855f7;
     --orange: #f97316;
-    --shadow: 0 0 0 1px var(--border), 0 4px 24px rgba(0,0,0,0.4);
-    --shadow-glow: 0 0 0 1px var(--border), 0 0 32px rgba(251,191,36,0.15), 0 8px 32px rgba(0,0,0,0.4);
-    --radius: 16px;
-    --radius-sm: 10px;
-    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow: 0 0 0 1px var(--border), 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 0 1px var(--border), 0 0 24px rgba(251,191,36,0.15), 0 4px 16px rgba(0,0,0,0.4);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --header-h: 56px;
+    --status-h: 48px;
+    --banner-h: 72px;
+    --combat-h: 140px;
+    --dialog-h: 90px;
+    --bracket-card-h: 140px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -39,17 +45,19 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { font-size: 16px; }
+  html { font-size: 14px; }
+
   body {
     background: var(--bg);
     color: var(--text);
     font-family: 'Space Grotesk', system-ui, sans-serif;
     min-height: 100vh;
-    padding: clamp(16px, 3vw, 32px) clamp(12px, 2vw, 24px);
     display: flex;
     flex-direction: column;
     align-items: center;
     overflow-x: hidden;
+    padding: 8px 12px;
+    gap: 6px;
   }
 
   body::before {
@@ -57,174 +65,147 @@
     position: fixed;
     inset: 0;
     background:
-      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251,191,36,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(34,211,238,0.06) 0%, transparent 50%),
-      radial-gradient(ellipse 50% 30% at 10% 80%, rgba(168,85,247,0.05) 0%, transparent 50%);
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251,191,36,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(34,211,238,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 30% at 10% 80%, rgba(168,85,247,0.03) 0%, transparent 50%);
     pointer-events: none;
     z-index: -1;
   }
 
-  /* Header */
+  /* Header - compact */
   header {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
     text-align: center;
-    margin-bottom: clamp(16px, 3vw, 28px);
-    animation: fadeSlideDown 0.6s var(--transition);
-  }
-
-  @keyframes fadeSlideDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
+    height: var(--header-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
   }
 
   .logo-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin-bottom: 8px;
-    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .logo-icon {
-    width: 48px;
-    height: 48px;
+    width: 36px;
+    height: 36px;
     background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
-    border-radius: 12px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    box-shadow: 0 0 24px rgba(251,191,36,0.3);
-    animation: pulse 3s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 24px rgba(251,191,36,0.3); }
-    50% { box-shadow: 0 0 36px rgba(251,191,36,0.5), 0 0 48px rgba(251,191,36,0.2); }
+    font-size: 18px;
+    box-shadow: 0 0 16px rgba(251,191,36,0.3);
   }
 
   h1 {
     font-family: 'Orbitron', monospace;
     font-weight: 900;
-    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
     background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--cyan) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    letter-spacing: 0.05em;
-    line-height: 1.1;
-    text-shadow: 0 0 40px rgba(251,191,36,0.3);
+    letter-spacing: 0.03em;
+    line-height: 1;
   }
 
   .subtitle {
     color: var(--text-dim);
-    font-size: clamp(0.85rem, 1.5vw, 1rem);
-    margin-top: 4px;
+    font-size: 0.7rem;
     font-weight: 400;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  /* Connection Status */
+  /* Status Bar - compact */
   .status-bar {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
+    height: var(--status-h);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 12px 20px;
+    justify-content: space-between;
+    padding: 0 14px;
     background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    margin-bottom: clamp(16px, 2vw, 24px);
     box-shadow: var(--shadow);
-    animation: fadeSlideUp 0.6s var(--transition) 0.1s both;
   }
 
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .status-left { display: flex; align-items: center; gap: 10px; }
+  .status-right { display: flex; align-items: center; gap: 10px; }
 
   .status-indicator {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
+    gap: 6px;
+    font-size: 0.8rem;
     font-weight: 500;
-    transition: var(--transition);
   }
 
   .status-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+    width: 8px; height: 8px; border-radius: 50%;
     background: var(--text-dim);
     transition: var(--transition);
   }
-
-  .status-dot.connecting { background: var(--orange); box-shadow: 0 0 12px var(--orange); animation: blink 1.5s ease-in-out infinite; }
-  .status-dot.connected { background: var(--green); box-shadow: 0 0 12px var(--green); }
-  .status-dot.disconnected { background: var(--red); box-shadow: 0 0 12px var(--red); animation: blink 1s ease-in-out infinite; }
-
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .status-dot.connecting { background: var(--orange); box-shadow: 0 0 10px var(--orange); animation: blink 1.5s ease-in-out infinite; }
+  .status-dot.connected { background: var(--green); box-shadow: 0 0 10px var(--green); }
+  .status-dot.disconnected { background: var(--red); box-shadow: 0 0 10px var(--red); animation: blink 1s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: 0.4; } }
 
   .room-id {
     font-family: 'Orbitron', monospace;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     color: var(--gold);
     background: rgba(251,191,36,0.1);
-    padding: 4px 12px;
-    border-radius: 20px;
+    padding: 3px 10px;
+    border-radius: 16px;
     border: 1px solid rgba(251,191,36,0.3);
+    white-space: nowrap;
   }
 
-  /* Audio Unlock */
+  /* Audio Unlock - compact */
   .audio-unlock {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
     display: none;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    padding: 16px 24px;
-    background: linear-gradient(135deg, rgba(34,197,94,0.15) 0%, rgba(34,197,94,0.05) 100%);
-    border: 1px solid rgba(34,197,94,0.3);
+    padding: 8px 14px;
+    background: linear-gradient(135deg, rgba(34,197,94,0.12) 0%, rgba(34,197,94,0.04) 100%);
+    border: 1px solid rgba(34,197,94,0.25);
     border-radius: var(--radius);
-    margin-bottom: clamp(16px, 2vw, 24px);
-    animation: fadeSlideUp 0.5s var(--transition) 0.2s both;
+    gap: 12px;
   }
-
   .audio-unlock.visible { display: flex; }
-
   .audio-unlock-btn {
     background: linear-gradient(135deg, var(--green) 0%, #16a34a 100%);
     color: #fff;
     border: none;
-    padding: 14px 28px;
+    padding: 10px 20px;
     border-radius: var(--radius-sm);
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.85rem;
     cursor: pointer;
-    box-shadow: 0 4px 20px rgba(34,197,94,0.3);
+    box-shadow: 0 2px 12px rgba(34,197,94,0.3);
     transition: var(--transition);
+    display: flex; align-items: center; gap: 6px;
   }
+  .audio-unlock-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(34,197,94,0.4); }
 
-  .audio-unlock-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(34,197,94,0.4); }
-  .audio-unlock-btn:active { transform: translateY(0); }
-
-  .audio-unlock-icon { font-size: 1.2em; margin-right: 8px; }
-
-  /* Banner / Current Message */
+  /* Banner - compact */
   .banner {
     width: 100%;
-    max-width: 1200px;
-    min-height: 100px;
-    padding: clamp(20px, 3vw, 32px);
+    max-width: 1400px;
+    min-height: var(--banner-h);
+    padding: 10px 16px;
     background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
     border: 2px solid var(--border);
     border-radius: var(--radius);
@@ -234,601 +215,272 @@
     text-align: center;
     font-family: 'Orbitron', monospace;
     font-weight: 700;
-    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
     color: var(--gold);
-    line-height: 1.3;
-    margin-bottom: clamp(20px, 3vw, 32px);
+    line-height: 1.25;
     box-shadow: var(--shadow);
     position: relative;
     overflow: hidden;
-    animation: fadeSlideUp 0.6s var(--transition) 0.15s both;
   }
-
   .banner::before {
     content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(251,191,36,0.08), transparent);
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(251,191,36,0.06), transparent);
     animation: shimmer 3s ease-in-out infinite;
   }
-
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
   .banner-content { position: relative; z-index: 1; white-space: pre-wrap; word-break: break-word; }
+  .banner.updating .banner-content { animation: textPop 0.2s var(--transition); }
+  @keyframes textPop { 0% { transform: scale(0.97); opacity: 0.6; } 100% { transform: scale(1); opacity: 1; } }
 
-  .banner.updating .banner-content { animation: textPop 0.3s var(--transition); }
-
-  @keyframes textPop { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
-
-  /* Combat HUD Section */
+  /* Combat Section - compact */
   .combat-section {
     width: 100%;
-    max-width: 1200px;
-    margin-bottom: clamp(20px, 3vw, 32px);
-    animation: fadeSlideUp 0.6s var(--transition) 0.2s both;
+    max-width: 1400px;
+    display: none;
   }
-
-  .combat-section.hidden { display: none; }
+  .combat-section.visible { display: block; }
 
   .combat-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
+    gap: 10px;
     flex-wrap: wrap;
-    gap: 12px;
   }
-
   .combat-title {
     font-family: 'Orbitron', monospace;
     font-weight: 700;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-size: 0.95rem;
     color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: flex; align-items: center; gap: 6px;
   }
-
-  .combat-title::before { content: '⚔'; font-size: 1.2em; animation: pulse 2s ease-in-out infinite; }
-
+  .combat-title::before { content: '⚔'; font-size: 1.1em; }
   .combat-phase {
     font-family: 'Orbitron', monospace;
-    font-size: 0.85rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    padding: 6px 14px;
-    border-radius: 20px;
-    background: rgba(255,210,63,0.15);
+    padding: 3px 10px;
+    border-radius: 14px;
+    background: rgba(255,210,63,0.12);
     color: var(--gold);
-    border: 1px solid rgba(255,210,63,0.3);
+    border: 1px solid rgba(255,210,63,0.25);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
   }
 
   .combat-hud {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(16px, 2vw, 24px);
+    gap: 10px;
   }
-
-  @media (max-width: 768px) {
-    .combat-hud { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 900px) { .combat-hud { grid-template-columns: 1fr; } }
 
   .fighter-card {
     background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
-    border: 3px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: var(--radius);
-    padding: clamp(16px, 2vw, 24px);
+    padding: 10px 12px;
     box-shadow: var(--shadow);
     transition: var(--transition);
-    position: relative;
-    overflow: hidden;
   }
-
-  .fighter-card.my-turn {
-    border-color: var(--gold);
-    box-shadow: var(--shadow-glow);
-  }
-
-  .fighter-card.opponent-turn {
-    border-color: var(--red);
-    box-shadow: 0 0 0 1px var(--red), 0 0 24px rgba(239,68,68,0.15);
-  }
-
-  .fighter-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple), var(--gold));
-    background-size: 200% 100%;
-    animation: gradientFlow 3s linear infinite;
-    opacity: 0;
-  }
-
-  .fighter-card.my-turn::before { opacity: 1; }
+  .fighter-card.my-turn { border-color: var(--gold); box-shadow: var(--shadow-glow); }
+  .fighter-card.opponent-turn { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 0 16px rgba(239,68,68,0.12); }
 
   .fighter-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
   }
-
   .fighter-name {
-    font-weight: 700;
-    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    line-height: 1.2;
+    font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 6px; line-height: 1.1;
   }
-
   .turn-indicator {
     color: var(--gold);
     font-family: 'Orbitron', monospace;
-    font-size: 1.5rem;
+    font-size: 1.1rem;
     animation: blink 1s ease-in-out infinite;
   }
-
   .fighter-player {
-    font-size: 0.8rem;
-    color: var(--text-dim);
-    font-style: italic;
-    background: rgba(255,210,63,0.1);
-    padding: 4px 10px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,210,63,0.2);
+    font-size: 0.65rem; color: var(--text-dim); font-style: italic;
+    background: rgba(255,210,63,0.1); padding: 2px 8px;
+    border-radius: 10px; border: 1px solid rgba(255,210,63,0.2);
   }
 
-  .hp-bar-container {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .hp-bar {
-    flex: 1;
-    height: 22px;
-    background: #1a0a0a;
-    border: 2px solid #331111;
-    border-radius: 11px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .hp-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--red) 0%, #ff5566 50%, #ff8844 100%);
-    border-radius: 9px;
-    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    position: relative;
-  }
-
-  .hp-bar-fill::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
-    background-size: 200% 100%;
-    animation: shimmer 2s linear infinite;
-  }
-
-  .hp-text {
-    font-family: 'Orbitron', monospace;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--gold);
-    min-width: 100px;
-    text-align: right;
-  }
+  .hp-bar-container { display: flex; align-items: center; gap: 8px; }
+  .hp-bar { flex: 1; height: 16px; background: #1a0a0a; border: 2px solid #331111; border-radius: 8px; overflow: hidden; }
+  .hp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--red) 0%, #ff5566 50%, #ff8844 100%); border-radius: 6px; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  .hp-text { font-family: 'Orbitron', monospace; font-size: 0.8rem; font-weight: 700; color: var(--gold); min-width: 70px; text-align: right; }
 
   .fighter-role {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: 'Orbitron', monospace;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: var(--radius-sm);
+    font-size: 0.7rem; font-weight: 600; font-family: 'Orbitron', monospace;
   }
+  .fighter-role.fighter1 { background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.25); }
+  .fighter-role.fighter2 { background: rgba(168,85,247,0.12); color: var(--purple); border: 1px solid rgba(168,85,247,0.25); }
 
-  .fighter-role.fighter1 { background: rgba(34,211,238,0.15); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); }
-  .fighter-role.fighter2 { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
-
-  /* Dialog Box */
+  /* Dialog Box - compact */
   .dialog-box {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
     background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
-    border: 4px solid var(--border);
+    border: 3px solid var(--border);
     border-radius: var(--radius);
-    padding: clamp(20px, 3vw, 28px);
-    min-height: 100px;
+    padding: 10px 14px;
+    min-height: var(--dialog-h);
     font-family: 'JetBrains Mono', 'Fira Code', monospace;
-    font-size: clamp(1rem, 2vw, 1.15rem);
-    line-height: 1.8;
+    font-size: 0.85rem;
+    line-height: 1.6;
     white-space: pre-wrap;
     word-break: break-word;
     box-shadow: var(--shadow);
     position: relative;
     overflow: hidden;
-    margin-bottom: clamp(20px, 3vw, 32px);
-    animation: fadeSlideUp 0.6s var(--transition) 0.25s both;
   }
-
   .dialog-box::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple), var(--gold));
-    background-size: 200% 100%;
-    animation: gradientFlow 4s linear infinite;
+    background-size: 200% 100%; animation: gradientFlow 4s linear infinite;
   }
-
-  .dialog-text {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
-    line-height: 1.9;
-  }
-
+  @keyframes gradientFlow { to { background-position: -200% 0; } }
+  .dialog-text { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; line-height: 1.7; }
   .dialog-text .system { color: var(--text-dim); font-style: italic; }
   .dialog-text .action { color: var(--gold); font-weight: 600; }
   .dialog-text .damage { color: var(--red); font-weight: 700; }
   .dialog-text .heal { color: var(--green); font-weight: 700; }
-  .dialog-text .winner { color: var(--gold); font-weight: 900; font-family: 'Orbitron', monospace; font-size: 1.2em; }
+  .dialog-text .winner { color: var(--gold); font-weight: 900; font-family: 'Orbitron', monospace; font-size: 1.1em; }
   .dialog-text .fighter-name { color: var(--cyan); font-weight: 600; }
 
-  /* Dodge Canvas (Spectator View) */
+  /* Dodge Canvas - smaller */
   .canvas-wrapper {
     width: 100%;
-    max-width: 1200px;
-    margin-bottom: clamp(20px, 3vw, 32px);
+    max-width: 1400px;
     display: none;
     position: relative;
+    margin-top: 6px;
   }
-
-  .canvas-wrapper.visible { display: block; animation: fadeSlideUp 0.4s var(--transition); }
-
+  .canvas-wrapper.visible { display: block; }
   #gameCanvas {
-    display: block;
-    margin: 0 auto;
-    border: 3px solid var(--border);
-    border-radius: var(--radius-sm);
-    width: 100%;
-    max-width: 100%;
-    height: auto;
+    display: block; margin: 0 auto;
+    border: 2px solid var(--border); border-radius: var(--radius-sm);
+    width: 100%; max-width: 480px; height: auto;
     box-shadow: var(--shadow);
   }
-
   .canvas-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    border-radius: var(--radius-sm);
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; border-radius: var(--radius-sm);
   }
-
   .canvas-instructions {
-    background: rgba(0,0,0,0.9);
-    border: 2px solid var(--gold);
-    border-radius: var(--radius-sm);
-    padding: 16px 24px;
-    text-align: center;
-    color: var(--gold);
-    font-family: 'Orbitron', monospace;
-    font-size: 0.9rem;
+    background: rgba(0,0,0,0.9); border: 2px solid var(--gold);
+    border-radius: var(--radius-sm); padding: 10px 16px;
+    text-align: center; color: var(--gold);
+    font-family: 'Orbitron', monospace; font-size: 0.75rem;
   }
 
-  /* Bracket Grid */
+  /* Bracket Section - compact cards */
   .bracket-section {
     width: 100%;
-    max-width: 1200px;
-    animation: fadeSlideUp 0.6s var(--transition) 0.3s both;
+    max-width: 1400px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
   }
 
   .bracket-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; flex-wrap: wrap; gap: 8px;
   }
-
   .bracket-title {
-    font-family: 'Orbitron', monospace;
-    font-weight: 700;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-    color: var(--cyan);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    font-family: 'Orbitron', monospace; font-weight: 700;
+    font-size: 0.95rem; color: var(--cyan);
+    display: flex; align-items: center; gap: 8px;
   }
-
-  .bracket-title::before {
-    content: '◆';
-    color: var(--gold);
-    animation: spin 10s linear infinite;
-  }
-
+  .bracket-title::before { content: '◆'; color: var(--gold); animation: spin 10s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .bracket-controls {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
+  .bracket-controls { display: flex; gap: 6px; flex-wrap: wrap; }
   .control-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 16px;
-    border-radius: var(--radius-sm);
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: var(--transition);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); padding: 6px 12px; border-radius: var(--radius-sm);
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 500;
+    cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; gap: 5px;
   }
-
   .control-btn:hover { border-color: var(--gold); background: var(--card-hover); }
-  .control-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   .bracket-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: clamp(12px, 2vw, 20px);
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
   }
 
   .match-card {
     background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: clamp(16px, 2vw, 24px);
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-    position: relative;
-    overflow: hidden;
-    animation: fadeSlideUp 0.4s var(--transition) both;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 10px 12px; box-shadow: var(--shadow); transition: var(--transition);
+    height: var(--bracket-card-h);
+    display: flex; flex-direction: column; justify-content: space-between;
   }
+  .match-card:hover { border-color: var(--border-glow); box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+  .match-card.completed { border-color: rgba(34,197,94,0.4); }
+  .match-card.current { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 16px rgba(251,191,36,0.15); }
 
-  .match-card:nth-child(1) { animation-delay: 0.25s; }
-  .match-card:nth-child(2) { animation-delay: 0.3s; }
-  .match-card:nth-child(3) { animation-delay: 0.35s; }
-  .match-card:nth-child(4) { animation-delay: 0.4s; }
-  .match-card:nth-child(5) { animation-delay: 0.45s; }
-  .match-card:nth-child(6) { animation-delay: 0.5s; }
-  .match-card:nth-child(7) { animation-delay: 0.55s; }
+  .match-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .match-id { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 0.95rem; color: var(--gold); }
+  .match-phase { font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 12px; background: rgba(34,211,238,0.12); color: var(--cyan); border: 1px solid rgba(34,211,238,0.25); }
+  .match-phase.semi { background: rgba(168,85,247,0.12); color: var(--purple); border-color: rgba(168,85,247,0.25); }
+  .match-phase.final { background: rgba(251,191,36,0.12); color: var(--gold); border-color: rgba(251,191,36,0.25); }
 
-  .match-card:hover {
-    border-color: var(--border-glow);
-    box-shadow: var(--shadow-glow);
-    transform: translateY(-4px);
-  }
-
-  .match-card.completed { border-color: rgba(34,197,94,0.5); }
-  .match-card.current { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 24px rgba(251,191,36,0.2); }
-
-  .match-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple), var(--gold));
-    background-size: 200% 100%;
-    animation: gradientFlow 3s linear infinite;
-    opacity: 0;
-    transition: var(--transition);
-  }
-
-  .match-card:hover::before,
-  .match-card.current::before { opacity: 1; }
-
-  @keyframes gradientFlow { to { background-position: -200% 0; } }
-
-  .match-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .match-id {
-    font-family: 'Orbitron', monospace;
-    font-weight: 700;
-    font-size: 1.1rem;
-    color: var(--gold);
-  }
-
-  .match-phase {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    padding: 4px 10px;
-    border-radius: 20px;
-    background: rgba(34,211,238,0.15);
-    color: var(--cyan);
-    border: 1px solid rgba(34,211,238,0.3);
-  }
-
-  .match-phase.semi { background: rgba(168,85,247,0.15); color: var(--purple); border-color: rgba(168,85,247,0.3); }
-  .match-phase.final { background: rgba(251,191,36,0.15); color: var(--gold); border-color: rgba(251,191,36,0.3); }
-
-  .match-vs {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(12px, 3vw, 24px);
-    margin: 16px 0;
-  }
-
-  .fighter {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-    min-width: 0;
-    transition: var(--transition);
-  }
-
-  .fighter-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: clamp(1rem, 2.5vw, 1.3rem);
-    color: var(--text);
-    text-align: center;
-    word-break: break-word;
-  }
-
-  .fighter-avatar {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--border) 0%, var(--card) 100%);
-    border: 2px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-    transition: var(--transition);
-  }
-
-  .fighter.winner .fighter-avatar {
-    border-color: var(--gold);
-    box-shadow: 0 0 24px rgba(251,191,36,0.4), 0 4px 16px rgba(0,0,0,0.3);
-    animation: winnerPulse 2s ease-in-out infinite;
-  }
-
-  @keyframes winnerPulse {
-    0%, 100% { box-shadow: 0 0 24px rgba(251,191,36,0.4), 0 4px 16px rgba(0,0,0,0.3); }
-    50% { box-shadow: 0 0 36px rgba(251,191,36,0.6), 0 0 48px rgba(251,191,36,0.3); }
-  }
-
+  .match-vs { display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1; min-height: 0; }
+  .fighter { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; min-width: 0; }
+  .fighter-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem; color: var(--text); text-align: center; word-break: break-word; line-height: 1.1; }
+  .fighter-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--border) 0%, var(--card) 100%); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+  .fighter.winner .fighter-avatar { border-color: var(--gold); box-shadow: 0 0 16px rgba(251,191,36,0.35); }
   .fighter.winner .fighter-name { color: var(--gold); }
+  .vs-divider { font-family: 'Orbitron', monospace; font-weight: 700; font-size: 0.95rem; color: var(--text-dim); text-shadow: 0 0 10px rgba(251,191,36,0.25); animation: vsPulse 2s ease-in-out infinite; }
+  @keyframes vsPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 
-  .vs-divider {
-    font-family: 'Orbitron', monospace;
-    font-weight: 700;
-    font-size: 1.2rem;
-    color: var(--text-dim);
-    text-shadow: 0 0 16px rgba(251,191,36,0.3);
-    animation: vsPulse 2s ease-in-out infinite;
-  }
+  .match-winner { text-align: center; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .winner-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 14px; background: linear-gradient(135deg, rgba(34,197,94,0.18) 0%, rgba(34,197,94,0.08) 100%); border: 1px solid rgba(34,197,94,0.35); border-radius: var(--radius-sm); color: var(--green); font-weight: 600; font-size: 0.8rem; }
+  .winner-badge::before { content: '🏆'; font-size: 1em; }
 
-  @keyframes vsPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+  .empty-bracket { grid-column: 1 / -1; text-align: center; padding: 30px 10px; color: var(--text-dim); }
+  .empty-bracket-icon { font-size: 32px; margin-bottom: 10px; opacity: 0.4; }
+  .empty-bracket-text { font-size: 0.95rem; font-weight: 500; }
+  .empty-bracket-sub { font-size: 0.8rem; margin-top: 4px; }
 
-  .match-winner {
-    text-align: center;
-    padding-top: 12px;
-    border-top: 1px dashed var(--border);
-  }
-
-  .winner-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 20px;
-    background: linear-gradient(135deg, rgba(34,197,94,0.2) 0%, rgba(34,197,94,0.1) 100%);
-    border: 1px solid rgba(34,197,94,0.4);
-    border-radius: var(--radius-sm);
-    color: var(--green);
-    font-weight: 600;
-    font-size: 0.95rem;
-    animation: fadeSlideUp 0.4s var(--transition);
-  }
-
-  .winner-badge::before { content: '🏆'; font-size: 1.2em; }
-
-  /* Empty State */
-  .empty-bracket {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-dim);
-  }
-
-  .empty-bracket-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
-  .empty-bracket-text { font-size: 1.1rem; font-weight: 500; }
-  .empty-bracket-sub { font-size: 0.9rem; margin-top: 8px; }
-
-  /* Sound Effect Visual Feedback */
+  /* SFX Toast */
   .sfx-toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    padding: 12px 20px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-family: 'Orbitron', monospace;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--gold);
-    box-shadow: var(--shadow);
-    transform: translateY(100px);
-    opacity: 0;
-    transition: var(--transition);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    position: fixed; bottom: 12px; right: 12px; z-index: 1000;
+    padding: 8px 14px; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); font-family: 'Orbitron', monospace;
+    font-size: 0.7rem; font-weight: 700; color: var(--gold);
+    box-shadow: var(--shadow); transform: translateY(80px); opacity: 0;
+    transition: var(--transition); display: flex; align-items: center; gap: 8px;
   }
-
   .sfx-toast.show { transform: translateY(0); opacity: 1; }
-
   .sfx-toast.hit { border-color: var(--orange); color: var(--orange); }
   .sfx-toast.boom { border-color: var(--red); color: var(--red); }
   .sfx-toast.powerup { border-color: var(--purple); color: var(--purple); }
-  .sfx-toast.ko { border-color: var(--gold); color: var(--gold); }
-  .sfx-toast.fanfare { border-color: var(--gold); color: var(--gold); }
+  .sfx-toast.ko, .sfx-toast.fanfare { border-color: var(--gold); color: var(--gold); }
   .sfx-toast.glitch { border-color: var(--purple); color: var(--purple); }
-
-  /* Footer */
-  footer {
-    width: 100%;
-    max-width: 1200px;
-    text-align: center;
-    padding: 20px;
-    color: var(--text-dim);
-    font-size: 0.8rem;
-    margin-top: auto;
-  }
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
-    .logo-icon, .status-dot.connecting, .status-dot.disconnected,
-    .banner::before, .match-card::before, .vs-divider,
-    .fighter.winner .fighter-avatar, .turn-indicator,
-    .hp-bar-fill::after, .combat-title::before,
-    .dialog-box::before, .fighter-card::before { animation: none !important; }
+    .status-dot.connecting, .status-dot.disconnected, .turn-indicator, .vs-divider,
+    .fighter.winner .fighter-avatar, .banner::before, .match-card::before,
+    .combat-title::before, .dialog-box::before, .bracket-title::before { animation: none !important; }
   }
 
-  /* Mobile adjustments */
-  @media (max-width: 640px) {
-    .match-vs { flex-direction: column; gap: 16px; }
-    .vs-divider { transform: rotate(90deg); }
-    .bracket-header { flex-direction: column; align-items: flex-start; }
-    .combat-header { flex-direction: column; align-items: flex-start; }
+  /* Print / Fullscreen helper */
+  @media (max-height: 720px) {
+    :root { --header-h: 48px; --status-h: 42px; --banner-h: 60px; --combat-h: 120px; --dialog-h: 70px; --bracket-card-h: 120px; }
+    html { font-size: 13px; }
+    body { padding: 6px 10px; gap: 4px; }
   }
 </style>
 </head>
@@ -842,16 +494,20 @@
 </header>
 
 <div class="status-bar" role="status" aria-live="polite">
-  <div class="status-indicator" id="connStatus">
-    <span class="status-dot connecting" id="statusDot"></span>
-    <span id="connText">🟡 Conectando ao Admin P2P…</span>
+  <div class="status-left">
+    <div class="status-indicator" id="connStatus">
+      <span class="status-dot connecting" id="statusDot"></span>
+      <span id="connText">🟡 Conectando…</span>
+    </div>
   </div>
-  <div class="room-id" id="roomId"></div>
+  <div class="status-right">
+    <div class="room-id" id="roomId">Sala: —</div>
+  </div>
 </div>
 
-<div class="audio-unlock" id="audioUnlock" role="dialog" aria-label="Liberar áudio da transmissão">
+<div class="audio-unlock" id="audioUnlock" role="dialog" aria-label="Liberar áudio">
   <button class="audio-unlock-btn" id="unlockBtn" onclick="unlockAudio()">
-    <span class="audio-unlock-icon">🔊</span> Clique para liberar áudio da call e narração
+    <span class="audio-unlock-icon">🔊</span> Liberar áudio da call e narração
   </button>
 </div>
 
@@ -859,8 +515,7 @@
   <div class="banner-content">Aguardando transmissão do Admin…</div>
 </div>
 
-<!-- Combat HUD Section -->
-<section class="combat-section hidden" id="combatSection" aria-label="Combate ao vivo">
+<section class="combat-section" id="combatSection" aria-label="Combate ao vivo">
   <div class="combat-header">
     <h2 class="combat-title">Luta Ativa</h2>
     <span class="combat-phase" id="combatPhase">—</span>
@@ -868,20 +523,16 @@
   <div class="combat-hud" id="combatHud" role="region" aria-label="Status dos lutadores"></div>
 </section>
 
-<!-- Dialog Box -->
 <div class="dialog-box" id="dialogBox" role="log" aria-live="polite" aria-atomic="true">
-  <div class="dialog-text" id="dialogText">
-    <span class="system">* Aguardando luta começar…</span>
-  </div>
+  <div class="dialog-text" id="dialogText"><span class="system">* Aguardando luta começar…</span></div>
 </div>
 
-<!-- Dodge Canvas (Spectator) -->
 <div class="canvas-wrapper" id="canvasWrapper" aria-hidden="true">
   <canvas id="gameCanvas" width="300" height="200"></canvas>
   <div class="canvas-overlay">
     <div class="canvas-instructions">
-      <div style="margin-bottom: 8px;">🛡️ FASE DE DESVIO — Espectador</div>
-      <div style="font-size: 0.75rem; color: var(--text-dim); font-family: inherit;">Acompanhando o desvio do jogador</div>
+      <div>🛡️ FASE DE DESVIO — Espectador</div>
+      <div style="font-size: 0.65rem; color: var(--text-dim); font-family: inherit; margin-top: 4px;">Acompanhando o desvio do jogador</div>
     </div>
   </div>
 </div>
@@ -890,12 +541,10 @@
   <div class="bracket-header">
     <h2 class="bracket-title">Chaveamento</h2>
     <div class="bracket-controls">
-      <button class="control-btn" onclick="toggleCompact()" aria-pressed="false">
+      <button class="control-btn" onclick="toggleCompact()" aria-pressed="false" title="Alternar modo compacto">
         <span id="compactIcon">◱</span> <span id="compactText">Compacto</span>
       </button>
-      <button class="control-btn" onclick="copyRoomLink()">
-        🔗 Copiar Link
-      </button>
+      <button class="control-btn" onclick="copyRoomLink()" title="Copiar link da sala">🔗 Link</button>
     </div>
   </div>
   <div class="bracket-grid" id="bracket" role="list"></div>
@@ -907,549 +556,79 @@
 </section>
 
 <div class="sfx-toast" id="sfxToast" role="status" aria-live="polite" hidden>
-  <span id="sfxIcon"></span>
-  <span id="sfxLabel"></span>
+  <span id="sfxIcon"></span><span id="sfxLabel"></span>
 </div>
-
-<footer>
-  Autistos Adventure 2 · Temporada 3 — Powered by PeerJS P2P
-</footer>
 
 <script>
 /* ==================== CONFIG ==================== */
 const ROOM_ID = new URLSearchParams(location.search).get('room') || 'autistosadventure-migph';
-const PHASE_LABELS = { Q: 'Quartas de Final', S: 'Semifinal', F: 'Final' };
-const FIGHTER_EMOJIS = {
-  'Pedrin': '🎮', 'Kasane Teto': '🎤', 'Steve': '⛏️', 'Knuckles': '🥊',
-  'Henrique': '🧪', 'Otávio': '🕷️', 'Pedro 2': '👑', 'Susie': '🗡️',
-  'A definir': '❓'
-};
-
-const SFX_CONFIG = {
-  hit:    { icon: '💥', label: 'Soco' },
-  boom:   { icon: '💣', label: 'Explosão' },
-  powerup:{ icon: '⚡', label: 'Henshin' },
-  ko:     { icon: '🔔', label: 'K.O.' },
-  fanfare:{ icon: '🏆', label: 'Vitória' },
-  glitch: { icon: '📺', label: 'Glitch' }
-};
+const PHASE_LABELS = { Q: 'Quartas', S: 'Semis', F: 'Final' };
+const FIGHTER_EMOJIS = { 'Pedrin':'🎮','Kasane Teto':'🎤','Steve':'⛏️','Knuckles':'🥊','Henrique':'🧪','Otávio':'🕷️','Pedro 2':'👑','Susie':'🗡️','A definir':'❓' };
+const SFX_CONFIG = { hit:{icon:'💥',label:'Soco'},boom:{icon:'💣',label:'Explosão'},powerup:{icon:'⚡',label:'Henshin'},ko:{icon:'🔔',label:'K.O.'},fanfare:{icon:'🏆',label:'Vitória'},glitch:{icon:'📺',label:'Glitch'} };
 
 /* ==================== STATE ==================== */
-let peer = null;
-let conn = null;
-let retryTimer = null;
-let audioCtx = null;
-let voiceReady = false;
-let synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
-let voices = [];
-let ttsConfig = { on: true, voice: '', rate: 1, pitch: 1, vol: 1 };
-let speechQueue = [];
-let currentUtterance = null;
-let watchdogTimer = null;
-let lastMessage = null;
-let isCompact = false;
+let peer=null, conn=null, retryTimer=null, audioCtx=null, voiceReady=false;
+let synth=('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window)?window.speechSynthesis:null;
+let voices=[], ttsConfig={on:true,voice:'',rate:1,pitch:1,vol:1}, speechQueue=[], currentUtterance=null, watchdogTimer=null, lastMessage=null, isCompact=false;
+let F=null, seq=null, fxSeq=null, boxSeq=null;
+const cv=document.getElementById('gameCanvas'), cx=cv?cv.getContext('2d'):null;
+let dodgeBox={on:false,target:-1,x:150,y:100,shots:[],hits:0,inv:0,t:0};
 
-// Fight state
-let F = null;
-let seq = null;
-let fxSeq = null;
-let boxSeq = null;
-
-// Canvas dodge game (spectator)
-const cv = document.getElementById('gameCanvas');
-const cx = cv ? cv.getContext('2d') : null;
-let dodgeBox = { on: false, target: -1, x: 150, y: 100, shots: [], hits: 0, inv: 0, t: 0 };
-
-/* ==================== DOM HELPERS ==================== */
-const $ = id => document.getElementById(id);
-const $$ = sel => document.querySelectorAll(sel);
-
-function setStatus(state, text) {
-  const dot = $('statusDot');
-  const txt = $('connText');
-  dot.className = 'status-dot ' + state;
-  txt.textContent = text;
-}
-function setRoomId() { $('roomId').textContent = 'Sala: ' + ROOM_ID; }
+/* ==================== DOM ==================== */
+const $=id=>document.getElementById(id), $$=sel=>document.querySelectorAll(sel);
+function setStatus(s,t){const d=$('statusDot'),x=$('connText');d.className='status-dot '+s;x.textContent=t;}
+function setRoomId(){$('roomId').textContent='Sala: '+ROOM_ID;}
 
 /* ==================== TTS ==================== */
-function loadVoices() {
-  if (!synth) return;
-  voices = synth.getVoices().filter(v => /^pt[-_]BR/i.test(v.lang));
-  reportTelaReady();
+function loadVoices(){if(!synth)return;voices=synth.getVoices().filter(v=>/^pt[-_]BR/i.test(v.lang));reportTelaReady();}
+function reportTelaReady(){if(!conn||!conn.open)return;conn.send({type:'tela',ready:voiceReady,tts:!!synth,voices:voices.map(v=>({id:v.voiceURI,name:v.name}))});}
+function speak(t){if(!synth||!voiceReady||!ttsConfig.on)return;const c=String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').trim();if(!c)return;speechQueue.push(c);if(speechQueue.length>5)speechQueue.shift();processQueue();}
+function processQueue(){if(currentUtterance||!speechQueue.length)return;const t=speechQueue.shift(),u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';const v=voices.find(x=>x.voiceURI===ttsConfig.voice);if(v)u.voice=v;u.rate=ttsConfig.rate;u.pitch=ttsConfig.pitch;u.volume=ttsConfig.vol;const d=()=>{if(currentUtterance!==u)return;clearTimeout(watchdogTimer);currentUtterance=null;processQueue();};u.onend=u.onerror=d;currentUtterance=u;watchdogTimer=setTimeout(()=>{synth.cancel();d();},5000+t.length*120/u.rate);synth.speak(u);}
+function stopSpeech(){speechQueue=[];currentUtterance=null;clearTimeout(watchdogTimer);if(synth)synth.cancel();}
+if(synth){synth.onvoiceschanged=loadVoices;loadVoices();}
+
+/* ==================== AUDIO ==================== */
+function unlockAudio(){audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();$('unlockBtn').style.display='none';$('audioUnlock').classList.remove('visible');if(synth){voiceReady=true;speak('Áudio liberado.');}reportTelaReady();}
+function playSfx(t,v=1){if(!audioCtx)return;const c=SFX_CONFIG[t];showSfxToast(t,c);const o=audioCtx.createOscillator(),g=audioCtx.createGain(),v2=audioCtx.createGain();v2.gain.value=v;o.connect(g);g.connect(v2);v2.connect(audioCtx.destination);const n=audioCtx.currentTime;switch(t){case'hit':o.type='square';o.frequency.setValueAtTime(190,n);o.frequency.exponentialRampToValueAtTime(45,n+.12);g.gain.setValueAtTime(.3,n);g.gain.exponentialRampToValueAtTime(.01,n+.12);o.start(n);o.stop(n+.12);break;case'boom':o.type='sawtooth';o.frequency.setValueAtTime(95,n);o.frequency.exponentialRampToValueAtTime(20,n+.45);g.gain.setValueAtTime(.4,n);g.gain.exponentialRampToValueAtTime(.01,n+.45);o.start(n);o.stop(n+.45);break;case'powerup':o.type='triangle';o.frequency.setValueAtTime(260,n);o.frequency.exponentialRampToValueAtTime(880,n+.32);g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.01,n+.32);o.start(n);o.stop(n+.32);break;case'ko':case'fanfare':o.type='square';o.frequency.setValueAtTime(523,n);o.frequency.setValueAtTime(659,n+.1);o.frequency.setValueAtTime(784,n+.2);g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.01,n+.5);o.start(n);o.stop(n+.5);break;case'glitch':o.type='sawtooth';for(let i=0;i<12;i++)o.frequency.setValueAtTime(60+Math.random()*1500,n+i*.05);g.gain.setValueAtTime(.25,n);g.gain.exponentialRampToValueAtTime(.01,n+.6);o.start(n);o.stop(n+.6);break;}}
+function showSfxToast(t,c){const x=$('sfxToast'),i=$('sfxIcon'),l=$('sfxLabel');i.textContent=c.icon;l.textContent=c.label;x.className='sfx-toast show '+t;x.hidden=!1;clearTimeout(x._ht);x._ht=setTimeout(()=>{x.classList.remove('show');setTimeout(()=>x.hidden=1,300);},1200);}
+
+/* ==================== COMBAT RENDER ==================== */
+function renderCombat(f){
+  const s=$('combatSection'),h=$('combatHud'),p=$('combatPhase'),d=$('dialogText'),c=$('canvasWrapper');
+  if(!f){s.classList.remove('visible');c.classList.remove('visible');d.innerHTML='<span class="system">* Aguardando luta…</span>';return;}
+  s.classList.add('visible');p.textContent=f.phase||'Luta';
+  h.innerHTML='';[f.a,f.b].forEach((n,i)=>{const T=f.turn===i&&!f.locked&&!f.winner;let C='fighter-card';if(T)C+=' my-turn';else if(!f.locked&&!f.winner)C+=' opponent-turn';h.innerHTML+=`<div class="${C}"><div class="fighter-header"><div class="fighter-name">${T?'<span class="turn-indicator">►</span>':''}${n}${f.players&&f.players[i]?`<span class="fighter-player">(${f.players[i]})</span>`:''}</div></div><div class="hp-bar-container"><div class="hp-bar"><div class="hp-bar-fill" style="width:${100*f.hp[i]/f.max}%"></div></div><span class="hp-text">HP ${f.hp[i]}/${f.max}</span></div><div class="fighter-role ${i?'fighter2':'fighter1'}">${i?'⚔️ Lutador 2':'⚔️ Lutador 1'}</div></div>`;});
+  d.innerHTML=formatDialog(f.log,f.winner);
+  if(f.box&&f.box.seq!==boxSeq){boxSeq=f.box.seq;if(Date.now()-boxSeq<8e3)startDodge(f.box.side);}else if(!f.box){c.classList.remove('visible');dodgeBox.on=!1;}
+  if(f.fx&&f.fx.seq!==fxSeq){fxSeq=f.fx.seq;if(Date.now()-fxSeq<8e3)showFx(f.fx.name,/Alt|Sonic|AM|Hazard/.test(f.fx.name));}
 }
+function formatDialog(l,w){if(!l)return'<span class="system">* —</span>';if(w)return`<span class="winner">🏆 ${w} VENCEU!</span>`;return l.replace(/\* (.+?) atacou e causou (\d+) de dano!/g,'<span class="action">* $1 atacou</span> <span class="damage">($2 de dano)</span>!').replace(/\* (.+?) elevou a Aura\/Ego!/g,'<span class="action">* $1 elevou a Aura/Ego!</span>').replace(/\* (.+?) tomou uma Pepsi \(\+(\d+) HP\)\./g,'<span class="heal">* $1 tomou uma Pepsi (+$2 HP)</span>.').replace(/\* (.+?) tentou poupar\. O torneio não deixa\./g,'<span class="system">* $1 tentou poupar. O torneio não deixa.</span>').replace(/\* (.+?) levou (\d+) acerto\(s\): -(\d+) HP\./g,'<span class="damage">* $1 levou $2 acertos: -$3 HP</span>.').replace(/\* (.+?) vs (.+?)! A batalha começou\./g,'<span class="system">* <span class="fighter-name">$1</span> vs <span class="fighter-name">$2</span>! A batalha começou.</span>').replace(/\* (.+?) usou (.+?)! (\d+) de dano\./g,'<span class="action">* $1 usou $2!</span> <span class="damage">($3 de dano)</span>.').replace(/\* (.+)/g,'<span class="system">* $1</span>').replace(/\n/g,'<br>');}
 
-function reportTelaReady() {
-  if (!conn || !conn.open) return;
-  conn.send({
-    type: 'tela',
-    ready: voiceReady,
-    tts: !!synth,
-    voices: voices.map(v => ({ id: v.voiceURI, name: v.name }))
-  });
-}
+/* ==================== DODGE (Spectator) ==================== */
+function startDodge(t){if(!cx)return;Object.assign(dodgeBox,{on:1,target:t,x:150,y:100,shots:[],hits:0,inv:0,t:0});$('canvasWrapper').classList.add('visible');requestAnimationFrame(dodgeLoop);}
+function dodgeLoop(){if(!dodgeBox.on)return;if(++dodgeBox.t%14===0){const x=Math.random()*300;dodgeBox.shots.push({x,y:0,vx:(dodgeBox.x-x)/90,vy:2.2});}cx.clearRect(0,0,300,200);cx.fillStyle='#fff';dodgeBox.shots.forEach(s=>{s.x+=s.vx;s.y+=s.vy;cx.fillRect(s.x-4,s.y-4,8,8);});cx.fillStyle='#f00';cx.font='16px serif';cx.fillText('❤',dodgeBox.x-8,dodgeBox.y+6);cx.fillStyle='#ffd23f';cx.font='12px monospace';cx.fillText(`Desvio (acertos: ${dodgeBox.hits})`,8,14);if(dodgeBox.t<360)return requestAnimationFrame(dodgeLoop);dodgeBox.on=!1;$('canvasWrapper').classList.remove('visible');}
 
-function speak(text) {
-  if (!synth || !voiceReady || !ttsConfig.on) return;
-  const clean = String(text).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim();
-  if (!clean) return;
-  speechQueue.push(clean);
-  if (speechQueue.length > 5) speechQueue.shift();
-  processQueue();
-}
+/* ==================== SCREEN FX ==================== */
+function showFx(t,g){const f=document.createElement('div');f.style.cssText=`position:fixed;inset:0;display:grid;place-items:center;font-family:'Orbitron',monospace;font-size:clamp(1.8rem,8vw,4rem);font-weight:900;color:var(--gold);text-align:center;background:rgba(0,0,0,.85);pointer-events:none;z-index:100;opacity:0;transition:opacity .1s;`;f.textContent=t;if(g)f.style.animation='fxGlitch .15s steps(2) 6';document.body.appendChild(f);requestAnimationFrame(()=>f.style.opacity=1);setTimeout(()=>{f.style.opacity=0;setTimeout(()=>f.remove(),100);},1300);}
 
-function processQueue() {
-  if (currentUtterance || !speechQueue.length) return;
-  const text = speechQueue.shift();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'pt-BR';
-  const voice = voices.find(v => v.voiceURI === ttsConfig.voice);
-  if (voice) u.voice = voice;
-  u.rate = ttsConfig.rate;
-  u.pitch = ttsConfig.pitch;
-  u.volume = ttsConfig.vol;
+/* ==================== BRACKET ==================== */
+function renderBracket(m){const g=$('bracket'),e=$('emptyState');if(!m||!m.length){g.innerHTML='';e.hidden=!1;return;}e.hidden=!0;g.innerHTML='';m.forEach((x,i)=>{const c=document.createElement('article');c.className='match-card'+(x.winner?' completed':'')+(x.isCurrent?' current':'');c.setAttribute('role','listitem');const k=x.id[0],L=PHASE_LABELS[k]||'Extra',C=k==='S'?'semi':k==='F'?'final':'';const A=x.a||'A definir',B=x.b||'A definir',E=FIGHTER_EMOJIS[A]||'👤',F=FIGHTER_EMOJIS[B]||'👤',W=x.winner||'',WA=W===A,WB=W===B;c.innerHTML=`<div class="match-header"><span class="match-id">${x.id}</span><span class="match-phase ${C}">${L}</span></div><div class="match-vs"><div class="fighter ${WA?'winner':''}"><span class="fighter-name">${A}</span><div class="fighter-avatar">${E}</div></div><span class="vs-divider">VS</span><div class="fighter ${WB?'winner':''}"><span class="fighter-name">${B}</span><div class="fighter-avatar">${F}</div></div></div>${W?`<div class="match-winner"><span class="winner-badge">Vencedor: ${W}</span></div>`:'<div class="match-winner" style="min-height:28px;"></div>'`;g.appendChild(c);});}
 
-  const done = () => {
-    if (currentUtterance !== u) return;
-    clearTimeout(watchdogTimer);
-    currentUtterance = null;
-    processQueue();
-  };
-  u.onend = u.onerror = done;
-  currentUtterance = u;
-  watchdogTimer = setTimeout(() => { synth.cancel(); done(); }, 5000 + u.text.length * 120 / u.rate);
-  synth.speak(u);
-}
+/* ==================== PEERJS ==================== */
+function connect(){if(retryTimer)return;const p=new Peer();peer=p;p.on('error',e=>{if(e.type==='unavailable-id')setStatus('disconnected','🔴 Sala em uso. Reconectando…');else setStatus('disconnected','🔴 Erro: '+e.message);scheduleRetry(p);});p.on('open',()=>{const c=p.connect(ROOM_ID,{reliable:!0});c.on('open',()=>{conn=c;setStatus('connected','🟢 Conectado ao vivo');reportTelaReady();requestFullState();});c.on('close',()=>{setStatus('disconnected','🔴 Admin desconectado. Reconectando…');scheduleRetry(p);});c.on('data',handleData);c.on('error',e=>{console.warn(e);scheduleRetry(p);});});p.on('disconnected',()=>{setStatus('connecting','🟡 Reconectando…');scheduleRetry(p);});}
+function scheduleRetry(p){if(retryTimer)return;retryTimer=setTimeout(()=>{retryTimer=null;p.destroy();connect();},3000);}
+function requestFullState(){if(conn&&conn.open)conn.send({type:'requestState'});}
+function handleData(d){if(!d||!d.type)return;switch(d.type){case'state':updateBanner(d.payload.message);if(!lastMessage||d.payload.message!==lastMessage)speak(d.payload.message);lastMessage=d.payload.message;renderBracket(d.payload.matches);break;case'tts':ttsConfig={...ttsConfig,...d.cfg};if(!ttsConfig.on)stopSpeech();break;case'say':speak(d.text);break;case'hush':stopSpeech();break;case'sfx':playSfx(d.name,d.vol);break;case'arena':F=d.fight;renderCombat(F);break;case'fullState':updateBanner(d.message);lastMessage=d.message;renderBracket(d.matches);ttsConfig={...ttsConfig,...d.tts};if(d.fight){F=d.fight;renderCombat(F);}break;}}
+function updateBanner(m){const b=$('banner'),c=b.querySelector('.banner-content');b.classList.add('updating');c.textContent=m;setTimeout(()=>b.classList.remove('updating'),300);}
 
-function stopSpeech() {
-  speechQueue = [];
-  currentUtterance = null;
-  clearTimeout(watchdogTimer);
-  if (synth) synth.cancel();
-}
-
-if (synth) {
-  synth.onvoiceschanged = loadVoices;
-  loadVoices();
-}
-
-/* ==================== AUDIO / SFX ==================== */
-function unlockAudio() {
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  audioCtx.resume();
-  $('unlockBtn').style.display = 'none';
-  $('audioUnlock').classList.remove('visible');
-  if (synth) {
-    voiceReady = true;
-    speak('Áudio liberado. Narração ativada.');
-  }
-  reportTelaReady();
-}
-
-function playSfx(type, vol = 1) {
-  if (!audioCtx) return;
-  const cfg = SFX_CONFIG[type];
-  showSfxToast(type, cfg);
-  const o = audioCtx.createOscillator();
-  const g = audioCtx.createGain();
-  const v = audioCtx.createGain();
-  v.gain.value = vol;
-  o.connect(g); g.connect(v); v.connect(audioCtx.destination);
-  const now = audioCtx.currentTime;
-
-  switch (type) {
-    case 'hit':
-      o.type = 'square';
-      o.frequency.setValueAtTime(190, now);
-      o.frequency.exponentialRampToValueAtTime(45, now + 0.12);
-      g.gain.setValueAtTime(0.3, now);
-      g.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
-      o.start(now); o.stop(now + 0.12);
-      break;
-    case 'boom':
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(95, now);
-      o.frequency.exponentialRampToValueAtTime(20, now + 0.45);
-      g.gain.setValueAtTime(0.4, now);
-      g.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-      o.start(now); o.stop(now + 0.45);
-      break;
-    case 'powerup':
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(260, now);
-      o.frequency.exponentialRampToValueAtTime(880, now + 0.32);
-      g.gain.setValueAtTime(0.25, now);
-      g.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
-      o.start(now); o.stop(now + 0.32);
-      break;
-    case 'ko':
-    case 'fanfare':
-      o.type = 'square';
-      o.frequency.setValueAtTime(523, now);
-      o.frequency.setValueAtTime(659, now + 0.1);
-      o.frequency.setValueAtTime(784, now + 0.2);
-      g.gain.setValueAtTime(0.25, now);
-      g.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
-      o.start(now); o.stop(now + 0.5);
-      break;
-    case 'glitch':
-      o.type = 'sawtooth';
-      for (let i = 0; i < 12; i++) {
-        o.frequency.setValueAtTime(60 + Math.random() * 1500, now + i * 0.05);
-      }
-      g.gain.setValueAtTime(0.25, now);
-      g.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
-      o.start(now); o.stop(now + 0.6);
-      break;
-  }
-}
-
-function showSfxToast(type, cfg) {
-  const toast = $('sfxToast');
-  const icon = $('sfxIcon');
-  const label = $('sfxLabel');
-  icon.textContent = cfg.icon;
-  label.textContent = cfg.label;
-  toast.className = 'sfx-toast show ' + type;
-  toast.hidden = false;
-  clearTimeout(toast._hideTimer);
-  toast._hideTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    setTimeout(() => toast.hidden = true, 300);
-  }, 1200);
-}
-
-/* ==================== COMBAT RENDERING ==================== */
-function renderCombat(fight) {
-  const section = $('combatSection');
-  const hud = $('combatHud');
-  const phaseEl = $('combatPhase');
-  const dialogText = $('dialogText');
-  const canvasWrapper = $('canvasWrapper');
-
-  if (!fight) {
-    section.classList.add('hidden');
-    canvasWrapper.classList.remove('visible');
-    dialogText.innerHTML = '<span class="system">* Aguardando luta começar…</span>';
-    return;
-  }
-
-  section.classList.remove('hidden');
-  phaseEl.textContent = fight.phase || 'Luta';
-
-  // HUD
-  hud.innerHTML = '';
-  [fight.a, fight.b].forEach((name, i) => {
-    const card = document.createElement('div');
-    const isTurn = fight.turn === i && !fight.locked && !fight.winner;
-
-    let cardClass = 'fighter-card';
-    if (isTurn) cardClass += ' my-turn';
-    else if (!fight.locked && !fight.winner) cardClass += ' opponent-turn';
-
-    card.className = cardClass;
-    card.innerHTML = `
-      <div class="fighter-header">
-        <div class="fighter-name">
-          ${isTurn ? '<span class="turn-indicator">►</span>' : ''}
-          ${name}${fight.players && fight.players[i] ? `<span class="fighter-player">(${fight.players[i]})</span>` : ''}
-        </div>
-      </div>
-      <div class="hp-bar-container">
-        <div class="hp-bar"><div class="hp-bar-fill" style="width:${100 * fight.hp[i] / fight.max}%"></div></div>
-        <span class="hp-text">HP ${fight.hp[i]}/${fight.max}</span>
-      </div>
-      <div class="fighter-role ${i === 0 ? 'fighter1' : 'fighter2'}">
-        ${i === 0 ? '⚔️ Lutador 1' : '⚔️ Lutador 2'}
-      </div>
-    `;
-    hud.appendChild(card);
-  });
-
-  // Dialog
-  dialogText.innerHTML = formatDialog(fight.log, fight.winner);
-
-  // Dodge canvas (spectator view)
-  if (fight.box && fight.box.seq !== boxSeq) {
-    boxSeq = fight.box.seq;
-    if (Date.now() - boxSeq < 8000) startDodge(fight.box.side);
-  } else if (!fight.box) {
-    canvasWrapper.classList.remove('visible');
-    dodgeBox.on = false;
-  }
-
-  // FX
-  if (fight.fx && fight.fx.seq !== fxSeq) {
-    fxSeq = fight.fx.seq;
-    if (Date.now() - fxSeq < 8000) showFx(fight.fx.name, /Alt|Sonic|AM|Hazard/.test(fight.fx.name));
-  }
-}
-
-function formatDialog(log, winner) {
-  if (!log) return '<span class="system">* —</span>';
-  if (winner) {
-    return `<span class="winner">🏆 ${winner} VENCEU!</span>`;
-  }
-  return log
-    .replace(/\* (.+?) atacou e causou (\d+) de dano!/g, '<span class="action">* $1 atacou</span> <span class="damage">($2 de dano)</span>!')
-    .replace(/\* (.+?) elevou a Aura\/Ego!/g, '<span class="action">* $1 elevou a Aura/Ego!</span>')
-    .replace(/\* (.+?) tomou uma Pepsi \(\+(\d+) HP\)\./g, '<span class="heal">* $1 tomou uma Pepsi (+$2 HP)</span>.')
-    .replace(/\* (.+?) tentou poupar\. O torneio não deixa\./g, '<span class="system">* $1 tentou poupar. O torneio não deixa.</span>')
-    .replace(/\* (.+?) levou (\d+) acerto\(s\): -(\d+) HP\./g, '<span class="damage">* $1 levou $2 acertos: -$3 HP</span>.')
-    .replace(/\* (.+?) vs (.+?)! A batalha começou\./g, '<span class="system">* <span class="fighter-name">$1</span> vs <span class="fighter-name">$2</span>! A batalha começou.</span>')
-    .replace(/\* (.+?) usou (.+?)! (\d+) de dano\./g, '<span class="action">* $1 usou $2!</span> <span class="damage">($3 de dano)</span>.')
-    .replace(/\* (.+)/g, '<span class="system">* $1</span>')
-    .replace(/\n/g, '<br>');
-}
-
-/* ==================== DODGE MINI-GAME (Spectator) ==================== */
-function startDodge(target) {
-  if (!cx) return;
-  Object.assign(dodgeBox, { on: true, target, x: 150, y: 100, shots: [], hits: 0, inv: 0, t: 0 });
-  $('canvasWrapper').classList.add('visible');
-  requestAnimationFrame(dodgeLoop);
-}
-
-function dodgeLoop() {
-  if (!dodgeBox.on) return;
-
-  if (++dodgeBox.t % 14 === 0) {
-    const x = Math.random() * 300;
-    dodgeBox.shots.push({ x, y: 0, vx: (dodgeBox.x - x) / 90, vy: 2.2 });
-  }
-
-  // Spectator doesn't control - just watch
-  cx.clearRect(0, 0, 300, 200);
-  cx.fillStyle = '#fff';
-  dodgeBox.shots.forEach(s => {
-    s.x += s.vx; s.y += s.vy; cx.fillRect(s.x - 4, s.y - 4, 8, 8);
-  });
-
-  // Draw heart at player position (synced from fight state would be ideal, but we approximate)
-  cx.fillStyle = '#f00';
-  cx.font = '18px serif';
-  cx.fillText('❤', dodgeBox.x - 8, dodgeBox.y + 6);
-
-  cx.fillStyle = '#ffd23f';
-  cx.font = '13px monospace';
-  cx.fillText(`Espectador: Desvio em andamento (acertos: ${dodgeBox.hits})`, 8, 16);
-
-  if (dodgeBox.t < 360) return requestAnimationFrame(dodgeLoop);
-
-  dodgeBox.on = false;
-  $('canvasWrapper').classList.remove('visible');
-}
-
-/* ==================== SCREEN FLASH FX ==================== */
-function showFx(text, isGlitch = false) {
-  // Create temporary overlay
-  const fx = document.createElement('div');
-  fx.style.cssText = `
-    position: fixed; inset: 0; display: grid; place-items: center;
-    font-family: 'Orbitron', monospace; font-size: clamp(2rem, 10vw, 5rem);
-    font-weight: 900; color: var(--gold); text-align: center;
-    background: rgba(0,0,0,0.85); pointer-events: none; z-index: 100;
-    opacity: 0; transition: opacity 0.1s;
-  `;
-  fx.textContent = text;
-  if (isGlitch) fx.style.animation = 'fxGlitch 0.15s steps(2) 6';
-  document.body.appendChild(fx);
-  requestAnimationFrame(() => { fx.style.opacity = 1; });
-  setTimeout(() => { fx.style.opacity = 0; setTimeout(() => fx.remove(), 100); }, 1300);
-}
-
-/* ==================== BRACKET RENDERING ==================== */
-function renderBracket(matches) {
-  const grid = $('bracket');
-  const empty = $('emptyState');
-  if (!matches || !matches.length) {
-    grid.innerHTML = '';
-    empty.hidden = false;
-    return;
-  }
-  empty.hidden = true;
-  grid.innerHTML = '';
-  matches.forEach((m, idx) => {
-    const card = document.createElement('article');
-    card.className = 'match-card' + (m.winner ? ' completed' : '') + (m.isCurrent ? ' current' : '');
-    card.style.animationDelay = (0.25 + idx * 0.05) + 's';
-    card.setAttribute('role', 'listitem');
-
-    const phaseKey = m.id[0];
-    const phaseLabel = PHASE_LABELS[phaseKey] || 'Extra';
-    const phaseClass = phaseKey === 'S' ? 'semi' : phaseKey === 'F' ? 'final' : '';
-
-    const fighterA = m.a || 'A definir';
-    const fighterB = m.b || 'A definir';
-    const emojiA = FIGHTER_EMOJIS[fighterA] || '👤';
-    const emojiB = FIGHTER_EMOJIS[fighterB] || '👤';
-    const winnerName = m.winner || '';
-    const isAWinner = winnerName === fighterA;
-    const isBWinner = winnerName === fighterB;
-
-    card.innerHTML = `
-      <div class="match-header">
-        <span class="match-id">${m.id}</span>
-        <span class="match-phase ${phaseClass}">${phaseLabel}</span>
-      </div>
-      <div class="match-vs">
-        <div class="fighter ${isAWinner ? 'winner' : ''}">
-          <span class="fighter-name">${fighterA}</span>
-          <div class="fighter-avatar" aria-hidden="true">${emojiA}</div>
-        </div>
-        <span class="vs-divider" aria-hidden="true">VS</span>
-        <div class="fighter ${isBWinner ? 'winner' : ''}">
-          <span class="fighter-name">${fighterB}</span>
-          <div class="fighter-avatar" aria-hidden="true">${emojiB}</div>
-        </div>
-      </div>
-      ${m.winner ? `
-        <div class="match-winner">
-          <span class="winner-badge">Vencedor: ${m.winner}</span>
-        </div>
-      ` : '<div class="match-winner" style="min-height: 38px;"></div>'}
-    `;
-    grid.appendChild(card);
-  });
-}
-
-/* ==================== PEERJS CONNECTION ==================== */
-function connect() {
-  if (retryTimer) return;
-  const p = new Peer();
-  peer = p;
-
-  p.on('error', err => {
-    if (err.type === 'unavailable-id') {
-      setStatus('disconnected', '🔴 ID da sala em uso. Tentando reconectar…');
-    } else {
-      setStatus('disconnected', '🔴 Erro: ' + err.message);
-    }
-    scheduleRetry(p);
-  });
-
-  p.on('open', () => {
-    const c = p.connect(ROOM_ID, { reliable: true });
-    c.on('open', () => {
-      conn = c;
-      setStatus('connected', '🟢 Conectado ao vivo via P2P');
-      reportTelaReady();
-      requestFullState();
-    });
-    c.on('close', () => {
-      setStatus('disconnected', '🔴 Admin desconectado. Reconectando…');
-      scheduleRetry(p);
-    });
-    c.on('data', handleData);
-    c.on('error', err => {
-      console.warn('Connection error:', err);
-      scheduleRetry(p);
-    });
-  });
-
-  p.on('disconnected', () => {
-    setStatus('connecting', '🟡 Desconectado do servidor. Reconectando…');
-    scheduleRetry(p);
-  });
-}
-
-function scheduleRetry(p) {
-  if (retryTimer) return;
-  retryTimer = setTimeout(() => {
-    retryTimer = null;
-    p.destroy();
-    connect();
-  }, 3000);
-}
-
-function requestFullState() {
-  if (conn && conn.open) conn.send({ type: 'requestState' });
-}
-
-function handleData(data) {
-  if (!data || !data.type) return;
-  switch (data.type) {
-    case 'state':
-      updateBanner(data.payload.message);
-      if (!lastMessage || data.payload.message !== lastMessage) {
-        speak(data.payload.message);
-      }
-      lastMessage = data.payload.message;
-      renderBracket(data.payload.matches);
-      break;
-    case 'tts':
-      ttsConfig = { ...ttsConfig, ...data.cfg };
-      if (!ttsConfig.on) stopSpeech();
-      break;
-    case 'say':
-      speak(data.text);
-      break;
-    case 'hush':
-      stopSpeech();
-      break;
-    case 'sfx':
-      playSfx(data.name, data.vol);
-      break;
-    case 'arena':
-      F = data.fight;
-      renderCombat(F);
-      break;
-    case 'fullState':
-      updateBanner(data.message);
-      lastMessage = data.message;
-      renderBracket(data.matches);
-      ttsConfig = { ...ttsConfig, ...data.tts };
-      if (data.fight) {
-        F = data.fight;
-        renderCombat(F);
-      }
-      break;
-  }
-}
-
-function updateBanner(message) {
-  const banner = $('banner');
-  const content = banner.querySelector('.banner-content');
-  banner.classList.add('updating');
-  content.textContent = message;
-  setTimeout(() => banner.classList.remove('updating'), 300);
-}
-
-/* ==================== UI HELPERS ==================== */
-function toggleCompact() {
-  isCompact = !isCompact;
-  $('compactIcon').textContent = isCompact ? '◱' : '◱';
-  $('compactText').textContent = isCompact ? 'Expandido' : 'Compacto';
-  document.body.classList.toggle('compact-mode', isCompact);
-}
-
-function copyRoomLink() {
-  const url = location.origin + location.pathname + '?room=' + encodeURIComponent(ROOM_ID);
-  navigator.clipboard.writeText(url).then(() => {
-    const btn = event.target.closest('button');
-    const original = btn.innerHTML;
-    btn.innerHTML = '✅ Copiado!';
-    setTimeout(() => btn.innerHTML = original, 1500);
-  });
-}
+/* ==================== UI ==================== */
+function toggleCompact(){isCompact=!isCompact;$('compactIcon').textContent=isCompact?'◱':'◱';$('compactText').textContent=isCompact?'Expandido':'Compacto';document.body.classList.toggle('compact-mode',isCompact);}
+function copyRoomLink(){const u=location.origin+location.pathname+'?room='+encodeURIComponent(ROOM_ID);navigator.clipboard.writeText(u).then(()=>{const b=event.target.closest('button'),o=b.innerHTML;b.innerHTML='✅ Copiado!';setTimeout(()=>b.innerHTML=o,1500);});}
 
 /* ==================== INIT ==================== */
-setRoomId();
-connect();
-
-// Keyboard shortcut: Space to unlock audio
-document.addEventListener('keydown', e => {
-  if (e.code === 'Space' && $('audioUnlock').classList.contains('visible')) {
-    unlockAudio();
-  }
-});
-
-// Handle visibility change to resume audio
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
-});
+setRoomId();connect();
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('audioUnlock').classList.contains('visible'))unlockAudio();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&audioCtx&&audioCtx.state==='suspended')audioCtx.resume();});
 </script>
 </body>
 </html>
