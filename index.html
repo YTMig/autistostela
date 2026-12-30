@@ -7,7 +7,7 @@
 <title>Tela ao Vivo — Autistos Adventure 2 · Temporada 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
   :root {
@@ -34,11 +34,11 @@
     --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html { font-size: 16px; }
   body {
     background: var(--bg);
@@ -263,11 +263,278 @@
 
   @keyframes textPop { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
 
+  /* Combat HUD Section */
+  .combat-section {
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    animation: fadeSlideUp 0.6s var(--transition) 0.2s both;
+  }
+
+  .combat-section.hidden { display: none; }
+
+  .combat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .combat-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .combat-title::before { content: '⚔'; font-size: 1.2em; animation: pulse 2s ease-in-out infinite; }
+
+  .combat-phase {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(255,210,63,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(255,210,63,0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .combat-hud {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  @media (max-width: 768px) {
+    .combat-hud { grid-template-columns: 1fr; }
+  }
+
+  .fighter-card {
+    background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+    border: 3px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(16px, 2vw, 24px);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fighter-card.my-turn {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .fighter-card.opponent-turn {
+    border-color: var(--red);
+    box-shadow: 0 0 0 1px var(--red), 0 0 24px rgba(239,68,68,0.15);
+  }
+
+  .fighter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple), var(--gold));
+    background-size: 200% 100%;
+    animation: gradientFlow 3s linear infinite;
+    opacity: 0;
+  }
+
+  .fighter-card.my-turn::before { opacity: 1; }
+
+  .fighter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .fighter-name {
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.2;
+  }
+
+  .turn-indicator {
+    color: var(--gold);
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  .fighter-player {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+    background: rgba(255,210,63,0.1);
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,210,63,0.2);
+  }
+
+  .hp-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .hp-bar {
+    flex: 1;
+    height: 22px;
+    background: #1a0a0a;
+    border: 2px solid #331111;
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red) 0%, #ff5566 50%, #ff8844 100%);
+    border-radius: 9px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .hp-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .hp-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 100px;
+    text-align: right;
+  }
+
+  .fighter-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Orbitron', monospace;
+  }
+
+  .fighter-role.fighter1 { background: rgba(34,211,238,0.15); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); }
+  .fighter-role.fighter2 { background: rgba(168,85,247,0.15); color: var(--purple); border: 1px solid rgba(168,85,247,0.3); }
+
+  /* Dialog Box */
+  .dialog-box {
+    width: 100%;
+    max-width: 1200px;
+    background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+    border: 4px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(20px, 3vw, 28px);
+    min-height: 100px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    animation: fadeSlideUp 0.6s var(--transition) 0.25s both;
+  }
+
+  .dialog-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple), var(--gold));
+    background-size: 200% 100%;
+    animation: gradientFlow 4s linear infinite;
+  }
+
+  .dialog-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.9;
+  }
+
+  .dialog-text .system { color: var(--text-dim); font-style: italic; }
+  .dialog-text .action { color: var(--gold); font-weight: 600; }
+  .dialog-text .damage { color: var(--red); font-weight: 700; }
+  .dialog-text .heal { color: var(--green); font-weight: 700; }
+  .dialog-text .winner { color: var(--gold); font-weight: 900; font-family: 'Orbitron', monospace; font-size: 1.2em; }
+  .dialog-text .fighter-name { color: var(--cyan); font-weight: 600; }
+
+  /* Dodge Canvas (Spectator View) */
+  .canvas-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    display: none;
+    position: relative;
+  }
+
+  .canvas-wrapper.visible { display: block; animation: fadeSlideUp 0.4s var(--transition); }
+
+  #gameCanvas {
+    display: block;
+    margin: 0 auto;
+    border: 3px solid var(--border);
+    border-radius: var(--radius-sm);
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    box-shadow: var(--shadow);
+  }
+
+  .canvas-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .canvas-instructions {
+    background: rgba(0,0,0,0.9);
+    border: 2px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 16px 24px;
+    text-align: center;
+    color: var(--gold);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+  }
+
   /* Bracket Grid */
   .bracket-section {
     width: 100%;
     max-width: 1200px;
-    animation: fadeSlideUp 0.6s var(--transition) 0.2s both;
+    animation: fadeSlideUp 0.6s var(--transition) 0.3s both;
   }
 
   .bracket-header {
@@ -551,7 +818,9 @@
   @media (prefers-reduced-motion: reduce) {
     .logo-icon, .status-dot.connecting, .status-dot.disconnected,
     .banner::before, .match-card::before, .vs-divider,
-    .fighter.winner .fighter-avatar { animation: none !important; }
+    .fighter.winner .fighter-avatar, .turn-indicator,
+    .hp-bar-fill::after, .combat-title::before,
+    .dialog-box::before, .fighter-card::before { animation: none !important; }
   }
 
   /* Mobile adjustments */
@@ -559,6 +828,7 @@
     .match-vs { flex-direction: column; gap: 16px; }
     .vs-divider { transform: rotate(90deg); }
     .bracket-header { flex-direction: column; align-items: flex-start; }
+    .combat-header { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -587,6 +857,33 @@
 
 <div class="banner" id="banner" aria-live="polite" aria-atomic="true">
   <div class="banner-content">Aguardando transmissão do Admin…</div>
+</div>
+
+<!-- Combat HUD Section -->
+<section class="combat-section hidden" id="combatSection" aria-label="Combate ao vivo">
+  <div class="combat-header">
+    <h2 class="combat-title">Luta Ativa</h2>
+    <span class="combat-phase" id="combatPhase">—</span>
+  </div>
+  <div class="combat-hud" id="combatHud" role="region" aria-label="Status dos lutadores"></div>
+</section>
+
+<!-- Dialog Box -->
+<div class="dialog-box" id="dialogBox" role="log" aria-live="polite" aria-atomic="true">
+  <div class="dialog-text" id="dialogText">
+    <span class="system">* Aguardando luta começar…</span>
+  </div>
+</div>
+
+<!-- Dodge Canvas (Spectator) -->
+<div class="canvas-wrapper" id="canvasWrapper" aria-hidden="true">
+  <canvas id="gameCanvas" width="300" height="200"></canvas>
+  <div class="canvas-overlay">
+    <div class="canvas-instructions">
+      <div style="margin-bottom: 8px;">🛡️ FASE DE DESVIO — Espectador</div>
+      <div style="font-size: 0.75rem; color: var(--text-dim); font-family: inherit;">Acompanhando o desvio do jogador</div>
+    </div>
+  </div>
 </div>
 
 <section class="bracket-section" aria-label="Chaveamento do torneio">
@@ -621,7 +918,7 @@
 <script>
 /* ==================== CONFIG ==================== */
 const ROOM_ID = new URLSearchParams(location.search).get('room') || 'autistosadventure-migph';
-const PHASE_LABELS = { Q: 'Quartas', S: 'Semis', F: 'Final' };
+const PHASE_LABELS = { Q: 'Quartas de Final', S: 'Semifinal', F: 'Final' };
 const FIGHTER_EMOJIS = {
   'Pedrin': '🎮', 'Kasane Teto': '🎤', 'Steve': '⛏️', 'Knuckles': '🥊',
   'Henrique': '🧪', 'Otávio': '🕷️', 'Pedro 2': '👑', 'Susie': '🗡️',
@@ -651,6 +948,17 @@ let currentUtterance = null;
 let watchdogTimer = null;
 let lastMessage = null;
 let isCompact = false;
+
+// Fight state
+let F = null;
+let seq = null;
+let fxSeq = null;
+let boxSeq = null;
+
+// Canvas dodge game (spectator)
+const cv = document.getElementById('gameCanvas');
+const cx = cv ? cv.getContext('2d') : null;
+let dodgeBox = { on: false, target: -1, x: 150, y: 100, shots: [], hits: 0, inv: 0, t: 0 };
 
 /* ==================== DOM HELPERS ==================== */
 const $ = id => document.getElementById(id);
@@ -811,6 +1119,145 @@ function showSfxToast(type, cfg) {
   }, 1200);
 }
 
+/* ==================== COMBAT RENDERING ==================== */
+function renderCombat(fight) {
+  const section = $('combatSection');
+  const hud = $('combatHud');
+  const phaseEl = $('combatPhase');
+  const dialogText = $('dialogText');
+  const canvasWrapper = $('canvasWrapper');
+
+  if (!fight) {
+    section.classList.add('hidden');
+    canvasWrapper.classList.remove('visible');
+    dialogText.innerHTML = '<span class="system">* Aguardando luta começar…</span>';
+    return;
+  }
+
+  section.classList.remove('hidden');
+  phaseEl.textContent = fight.phase || 'Luta';
+
+  // HUD
+  hud.innerHTML = '';
+  [fight.a, fight.b].forEach((name, i) => {
+    const card = document.createElement('div');
+    const isTurn = fight.turn === i && !fight.locked && !fight.winner;
+
+    let cardClass = 'fighter-card';
+    if (isTurn) cardClass += ' my-turn';
+    else if (!fight.locked && !fight.winner) cardClass += ' opponent-turn';
+
+    card.className = cardClass;
+    card.innerHTML = `
+      <div class="fighter-header">
+        <div class="fighter-name">
+          ${isTurn ? '<span class="turn-indicator">►</span>' : ''}
+          ${name}${fight.players && fight.players[i] ? `<span class="fighter-player">(${fight.players[i]})</span>` : ''}
+        </div>
+      </div>
+      <div class="hp-bar-container">
+        <div class="hp-bar"><div class="hp-bar-fill" style="width:${100 * fight.hp[i] / fight.max}%"></div></div>
+        <span class="hp-text">HP ${fight.hp[i]}/${fight.max}</span>
+      </div>
+      <div class="fighter-role ${i === 0 ? 'fighter1' : 'fighter2'}">
+        ${i === 0 ? '⚔️ Lutador 1' : '⚔️ Lutador 2'}
+      </div>
+    `;
+    hud.appendChild(card);
+  });
+
+  // Dialog
+  dialogText.innerHTML = formatDialog(fight.log, fight.winner);
+
+  // Dodge canvas (spectator view)
+  if (fight.box && fight.box.seq !== boxSeq) {
+    boxSeq = fight.box.seq;
+    if (Date.now() - boxSeq < 8000) startDodge(fight.box.side);
+  } else if (!fight.box) {
+    canvasWrapper.classList.remove('visible');
+    dodgeBox.on = false;
+  }
+
+  // FX
+  if (fight.fx && fight.fx.seq !== fxSeq) {
+    fxSeq = fight.fx.seq;
+    if (Date.now() - fxSeq < 8000) showFx(fight.fx.name, /Alt|Sonic|AM|Hazard/.test(fight.fx.name));
+  }
+}
+
+function formatDialog(log, winner) {
+  if (!log) return '<span class="system">* —</span>';
+  if (winner) {
+    return `<span class="winner">🏆 ${winner} VENCEU!</span>`;
+  }
+  return log
+    .replace(/\* (.+?) atacou e causou (\d+) de dano!/g, '<span class="action">* $1 atacou</span> <span class="damage">($2 de dano)</span>!')
+    .replace(/\* (.+?) elevou a Aura\/Ego!/g, '<span class="action">* $1 elevou a Aura/Ego!</span>')
+    .replace(/\* (.+?) tomou uma Pepsi \(\+(\d+) HP\)\./g, '<span class="heal">* $1 tomou uma Pepsi (+$2 HP)</span>.')
+    .replace(/\* (.+?) tentou poupar\. O torneio não deixa\./g, '<span class="system">* $1 tentou poupar. O torneio não deixa.</span>')
+    .replace(/\* (.+?) levou (\d+) acerto\(s\): -(\d+) HP\./g, '<span class="damage">* $1 levou $2 acertos: -$3 HP</span>.')
+    .replace(/\* (.+?) vs (.+?)! A batalha começou\./g, '<span class="system">* <span class="fighter-name">$1</span> vs <span class="fighter-name">$2</span>! A batalha começou.</span>')
+    .replace(/\* (.+?) usou (.+?)! (\d+) de dano\./g, '<span class="action">* $1 usou $2!</span> <span class="damage">($3 de dano)</span>.')
+    .replace(/\* (.+)/g, '<span class="system">* $1</span>')
+    .replace(/\n/g, '<br>');
+}
+
+/* ==================== DODGE MINI-GAME (Spectator) ==================== */
+function startDodge(target) {
+  if (!cx) return;
+  Object.assign(dodgeBox, { on: true, target, x: 150, y: 100, shots: [], hits: 0, inv: 0, t: 0 });
+  $('canvasWrapper').classList.add('visible');
+  requestAnimationFrame(dodgeLoop);
+}
+
+function dodgeLoop() {
+  if (!dodgeBox.on) return;
+
+  if (++dodgeBox.t % 14 === 0) {
+    const x = Math.random() * 300;
+    dodgeBox.shots.push({ x, y: 0, vx: (dodgeBox.x - x) / 90, vy: 2.2 });
+  }
+
+  // Spectator doesn't control - just watch
+  cx.clearRect(0, 0, 300, 200);
+  cx.fillStyle = '#fff';
+  dodgeBox.shots.forEach(s => {
+    s.x += s.vx; s.y += s.vy; cx.fillRect(s.x - 4, s.y - 4, 8, 8);
+  });
+
+  // Draw heart at player position (synced from fight state would be ideal, but we approximate)
+  cx.fillStyle = '#f00';
+  cx.font = '18px serif';
+  cx.fillText('❤', dodgeBox.x - 8, dodgeBox.y + 6);
+
+  cx.fillStyle = '#ffd23f';
+  cx.font = '13px monospace';
+  cx.fillText(`Espectador: Desvio em andamento (acertos: ${dodgeBox.hits})`, 8, 16);
+
+  if (dodgeBox.t < 360) return requestAnimationFrame(dodgeLoop);
+
+  dodgeBox.on = false;
+  $('canvasWrapper').classList.remove('visible');
+}
+
+/* ==================== SCREEN FLASH FX ==================== */
+function showFx(text, isGlitch = false) {
+  // Create temporary overlay
+  const fx = document.createElement('div');
+  fx.style.cssText = `
+    position: fixed; inset: 0; display: grid; place-items: center;
+    font-family: 'Orbitron', monospace; font-size: clamp(2rem, 10vw, 5rem);
+    font-weight: 900; color: var(--gold); text-align: center;
+    background: rgba(0,0,0,0.85); pointer-events: none; z-index: 100;
+    opacity: 0; transition: opacity 0.1s;
+  `;
+  fx.textContent = text;
+  if (isGlitch) fx.style.animation = 'fxGlitch 0.15s steps(2) 6';
+  document.body.appendChild(fx);
+  requestAnimationFrame(() => { fx.style.opacity = 1; });
+  setTimeout(() => { fx.style.opacity = 0; setTimeout(() => fx.remove(), 100); }, 1300);
+}
+
 /* ==================== BRACKET RENDERING ==================== */
 function renderBracket(matches) {
   const grid = $('bracket');
@@ -943,11 +1390,19 @@ function handleData(data) {
     case 'sfx':
       playSfx(data.name, data.vol);
       break;
+    case 'arena':
+      F = data.fight;
+      renderCombat(F);
+      break;
     case 'fullState':
       updateBanner(data.message);
       lastMessage = data.message;
       renderBracket(data.matches);
       ttsConfig = { ...ttsConfig, ...data.tts };
+      if (data.fight) {
+        F = data.fight;
+        renderCombat(F);
+      }
       break;
   }
 }
