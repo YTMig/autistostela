@@ -17,6 +17,7 @@
   .match h3 { margin: 0 0 10px; color: #38bdf8; font-size: 1.1rem; }
   .vs { font-size: 1.05rem; font-weight: 600; }
   .winner { margin-top: 10px; color: #4ade80; font-weight: bold; font-size: 1rem; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -32,9 +33,56 @@ const ROOM_ID = new URLSearchParams(location.search).get('room') || 'autistosadv
 let retryTimer = null;
 let audioCtx = null;
 
+const synth = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? window.speechSynthesis : null;
+const $ = id => document.getElementById(id);
+let voiceReady = false, link = null, cfg = { on: true, voice: '', rate: 1, pitch: 1, vol: 1 }, queue = [], current = null, watchdog = null, lastMessage = null;
+
+function report() {
+  if (!link || !link.open) return;
+  const voices = synth ? synth.getVoices().filter(v => /^pt[-_]BR/i.test(v.lang)).map(v => ({ id: v.voiceURI, name: v.name })) : [];
+  link.send({ type: 'tela', ready: voiceReady, tts: !!synth, voices });
+}
+function speak(text) {
+  if (!synth || !voiceReady || !cfg.on) return;
+  const clean = String(text).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim();
+  if (!clean) return;
+  queue.push(clean);
+  if (queue.length > 3) queue.shift();
+  nextSpeech();
+}
+function nextSpeech() {
+  if (current || !queue.length) return;
+  const u = new SpeechSynthesisUtterance(queue.shift());
+  const voice = synth.getVoices().find(v => v.voiceURI === cfg.voice);
+  u.lang = 'pt-BR';
+  if (voice) u.voice = voice;
+  u.rate = cfg.rate;
+  u.pitch = cfg.pitch;
+  u.volume = cfg.vol;
+  const done = () => {
+    if (current !== u) return;
+    clearTimeout(watchdog);
+    current = null;
+    nextSpeech();
+  };
+  u.onend = u.onerror = done;
+  current = u;
+  watchdog = setTimeout(() => { synth.cancel(); done(); }, 5000 + u.text.length * 120 / u.rate);
+  synth.speak(u);
+}
+function stopSpeech() {
+  queue = []; current = null; clearTimeout(watchdog); synth.cancel();
+}
+if (synth) synth.onvoiceschanged = report;
+
 function unlockAudio() {
   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   document.getElementById('unlock').style.display = 'none';
+  if (synth) {
+    voiceReady = true;
+    speak('Áudio liberado.');
+  }
+  report();
 }
 
 function playSfx(type, vol = 1) {
@@ -72,16 +120,23 @@ function retry(peer, el, text) {
 
 function connect() {
   const peer = new Peer();
+  let firstState = true;
   peer.on('error', () => retry(peer, 'conn', '🟡 Admin offline. Tentando de novo...'));
   peer.on('open', () => {
     const conn = peer.connect(ROOM_ID);
     conn.on('close', () => retry(peer, 'conn', '🔴 Admin desconectado. Reconectando...'));
     conn.on('open', () => {
+      link = conn;
+      report();
       document.getElementById('conn').textContent = '🟢 Conectado ao vivo via P2P';
     });
     conn.on('data', data => {
       if (data.type === 'state') {
-        document.getElementById('banner').textContent = data.payload.message;
+        const message = data.payload.message;
+        document.getElementById('banner').textContent = message;
+        if (!firstState && message !== lastMessage) speak(message);
+        lastMessage = message;
+        firstState = false;
         const box = document.getElementById('bracket');
         box.innerHTML = '';
         data.payload.matches.forEach(m => {
@@ -94,6 +149,9 @@ function connect() {
           `;
         });
       }
+      if (data.type === 'tts') { cfg = { ...cfg, ...data.cfg }; if (!cfg.on && synth) stopSpeech(); }
+      if (data.type === 'say') speak(data.text);
+      if (data.type === 'hush' && synth) stopSpeech();
       if (data.type === 'sfx') playSfx(data.name, data.vol);
     });
   });
