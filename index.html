@@ -3,160 +3,998 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tela ao Vivo — Torneio 2 AA</title>
+<meta name="theme-color" content="#050811">
+<title>Tela ao Vivo — Autistos Adventure 2 · Temporada 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 <style>
-  * { box-sizing: border-box; }
-  body { background: radial-gradient(circle at top, #111936 0%, #050811 70%); color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 30px 20px; text-align: center; min-height: 100vh; }
-  h1 { color: #fbbf24; font-size: clamp(1.6rem, 4vw, 2.5rem); margin: 0 0 6px; letter-spacing: 1px; }
-  .sub { color: #94a3b8; font-size: 14px; margin-bottom: 18px; }
-  #unlock { background: #16a34a; color: #fff; border: none; padding: 12px 22px; border-radius: 10px; font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 22px; box-shadow: 0 4px 14px rgba(22,163,74,0.4); }
-  .banner { background: rgba(30,41,59,0.9); border: 2px solid #fbbf24; border-radius: 14px; padding: 20px; font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: bold; max-width: 960px; margin: 0 auto 28px; min-height: 68px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 24px rgba(251,191,36,0.15); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 1040px; margin: 0 auto; }
-  .match { background: rgba(15,23,42,0.95); border: 1px solid #334155; border-radius: 12px; padding: 18px; }
-  .match h3 { margin: 0 0 10px; color: #38bdf8; font-size: 1.1rem; }
-  .vs { font-size: 1.05rem; font-weight: 600; }
-  .winner { margin-top: 10px; color: #4ade80; font-weight: bold; font-size: 1rem; }
-  [hidden] { display: none !important; }
+  :root {
+    --bg: #050811;
+    --bg-elevated: #0a1122;
+    --card: #0f172a;
+    --card-hover: #162036;
+    --border: #1e293b;
+    --border-glow: #fbbf24;
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --gold: #fbbf24;
+    --gold-dim: #f59e0b;
+    --cyan: #22d3ee;
+    --cyan-dim: #06b6d4;
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --orange: #f97316;
+    --shadow: 0 0 0 1px var(--border), 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-glow: 0 0 0 1px var(--border), 0 0 32px rgba(251,191,36,0.15), 0 8px 32px rgba(0,0,0,0.4);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  html { font-size: 16px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    min-height: 100vh;
+    padding: clamp(16px, 3vw, 32px) clamp(12px, 2vw, 24px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251,191,36,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(34,211,238,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 30% at 10% 80%, rgba(168,85,247,0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Header */
+  header {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+    margin-bottom: clamp(16px, 3vw, 28px);
+    animation: fadeSlideDown 0.6s var(--transition);
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 24px rgba(251,191,36,0.3);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 24px rgba(251,191,36,0.3); }
+    50% { box-shadow: 0 0 36px rgba(251,191,36,0.5), 0 0 48px rgba(251,191,36,0.2); }
+  }
+
+  h1 {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    background: linear-gradient(135deg, var(--gold) 0%, #fff 50%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    text-shadow: 0 0 40px rgba(251,191,36,0.3);
+  }
+
+  .subtitle {
+    color: var(--text-dim);
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    margin-top: 4px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Connection Status */
+  .status-bar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: clamp(16px, 2vw, 24px);
+    box-shadow: var(--shadow);
+    animation: fadeSlideUp 0.6s var(--transition) 0.1s both;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: var(--transition);
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    transition: var(--transition);
+  }
+
+  .status-dot.connecting { background: var(--orange); box-shadow: 0 0 12px var(--orange); animation: blink 1.5s ease-in-out infinite; }
+  .status-dot.connected { background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .status-dot.disconnected { background: var(--red); box-shadow: 0 0 12px var(--red); animation: blink 1s ease-in-out infinite; }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .room-id {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    color: var(--gold);
+    background: rgba(251,191,36,0.1);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(251,191,36,0.3);
+  }
+
+  /* Audio Unlock */
+  .audio-unlock {
+    width: 100%;
+    max-width: 1200px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, rgba(34,197,94,0.15) 0%, rgba(34,197,94,0.05) 100%);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: var(--radius);
+    margin-bottom: clamp(16px, 2vw, 24px);
+    animation: fadeSlideUp 0.5s var(--transition) 0.2s both;
+  }
+
+  .audio-unlock.visible { display: flex; }
+
+  .audio-unlock-btn {
+    background: linear-gradient(135deg, var(--green) 0%, #16a34a 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(34,197,94,0.3);
+    transition: var(--transition);
+  }
+
+  .audio-unlock-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(34,197,94,0.4); }
+  .audio-unlock-btn:active { transform: translateY(0); }
+
+  .audio-unlock-icon { font-size: 1.2em; margin-right: 8px; }
+
+  /* Banner / Current Message */
+  .banner {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100px;
+    padding: clamp(20px, 3vw, 32px);
+    background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--gold);
+    line-height: 1.3;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideUp 0.6s var(--transition) 0.15s both;
+  }
+
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(251,191,36,0.08), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .banner-content { position: relative; z-index: 1; white-space: pre-wrap; word-break: break-word; }
+
+  .banner.updating .banner-content { animation: textPop 0.3s var(--transition); }
+
+  @keyframes textPop { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
+
+  /* Bracket Grid */
+  .bracket-section {
+    width: 100%;
+    max-width: 1200px;
+    animation: fadeSlideUp 0.6s var(--transition) 0.2s both;
+  }
+
+  .bracket-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bracket-title {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bracket-title::before {
+    content: '◆';
+    color: var(--gold);
+    animation: spin 10s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .bracket-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .control-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .control-btn:hover { border-color: var(--gold); background: var(--card-hover); }
+  .control-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .bracket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(12px, 2vw, 20px);
+  }
+
+  .match-card {
+    background: linear-gradient(135deg, var(--card) 0%, var(--bg-elevated) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(16px, 2vw, 24px);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    animation: fadeSlideUp 0.4s var(--transition) both;
+  }
+
+  .match-card:nth-child(1) { animation-delay: 0.25s; }
+  .match-card:nth-child(2) { animation-delay: 0.3s; }
+  .match-card:nth-child(3) { animation-delay: 0.35s; }
+  .match-card:nth-child(4) { animation-delay: 0.4s; }
+  .match-card:nth-child(5) { animation-delay: 0.45s; }
+  .match-card:nth-child(6) { animation-delay: 0.5s; }
+  .match-card:nth-child(7) { animation-delay: 0.55s; }
+
+  .match-card:hover {
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-4px);
+  }
+
+  .match-card.completed { border-color: rgba(34,197,94,0.5); }
+  .match-card.current { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 24px rgba(251,191,36,0.2); }
+
+  .match-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple), var(--gold));
+    background-size: 200% 100%;
+    animation: gradientFlow 3s linear infinite;
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .match-card:hover::before,
+  .match-card.current::before { opacity: 1; }
+
+  @keyframes gradientFlow { to { background-position: -200% 0; } }
+
+  .match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .match-id {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .match-phase {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(34,211,238,0.15);
+    color: var(--cyan);
+    border: 1px solid rgba(34,211,238,0.3);
+  }
+
+  .match-phase.semi { background: rgba(168,85,247,0.15); color: var(--purple); border-color: rgba(168,85,247,0.3); }
+  .match-phase.final { background: rgba(251,191,36,0.15); color: var(--gold); border-color: rgba(251,191,36,0.3); }
+
+  .match-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 3vw, 24px);
+    margin: 16px 0;
+  }
+
+  .fighter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    transition: var(--transition);
+  }
+
+  .fighter-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--text);
+    text-align: center;
+    word-break: break-word;
+  }
+
+  .fighter-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--border) 0%, var(--card) 100%);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    transition: var(--transition);
+  }
+
+  .fighter.winner .fighter-avatar {
+    border-color: var(--gold);
+    box-shadow: 0 0 24px rgba(251,191,36,0.4), 0 4px 16px rgba(0,0,0,0.3);
+    animation: winnerPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes winnerPulse {
+    0%, 100% { box-shadow: 0 0 24px rgba(251,191,36,0.4), 0 4px 16px rgba(0,0,0,0.3); }
+    50% { box-shadow: 0 0 36px rgba(251,191,36,0.6), 0 0 48px rgba(251,191,36,0.3); }
+  }
+
+  .fighter.winner .fighter-name { color: var(--gold); }
+
+  .vs-divider {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    text-shadow: 0 0 16px rgba(251,191,36,0.3);
+    animation: vsPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes vsPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+  .match-winner {
+    text-align: center;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .winner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, rgba(34,197,94,0.2) 0%, rgba(34,197,94,0.1) 100%);
+    border: 1px solid rgba(34,197,94,0.4);
+    border-radius: var(--radius-sm);
+    color: var(--green);
+    font-weight: 600;
+    font-size: 0.95rem;
+    animation: fadeSlideUp 0.4s var(--transition);
+  }
+
+  .winner-badge::before { content: '🏆'; font-size: 1.2em; }
+
+  /* Empty State */
+  .empty-bracket {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+  }
+
+  .empty-bracket-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+  .empty-bracket-text { font-size: 1.1rem; font-weight: 500; }
+  .empty-bracket-sub { font-size: 0.9rem; margin-top: 8px; }
+
+  /* Sound Effect Visual Feedback */
+  .sfx-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    box-shadow: var(--shadow);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sfx-toast.show { transform: translateY(0); opacity: 1; }
+
+  .sfx-toast.hit { border-color: var(--orange); color: var(--orange); }
+  .sfx-toast.boom { border-color: var(--red); color: var(--red); }
+  .sfx-toast.powerup { border-color: var(--purple); color: var(--purple); }
+  .sfx-toast.ko { border-color: var(--gold); color: var(--gold); }
+  .sfx-toast.fanfare { border-color: var(--gold); color: var(--gold); }
+  .sfx-toast.glitch { border-color: var(--purple); color: var(--purple); }
+
+  /* Footer */
+  footer {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+    padding: 20px;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    margin-top: auto;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .logo-icon, .status-dot.connecting, .status-dot.disconnected,
+    .banner::before, .match-card::before, .vs-divider,
+    .fighter.winner .fighter-avatar { animation: none !important; }
+  }
+
+  /* Mobile adjustments */
+  @media (max-width: 640px) {
+    .match-vs { flex-direction: column; gap: 16px; }
+    .vs-divider { transform: rotate(90deg); }
+    .bracket-header { flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
-  <h1>AUTISTOS ADVENTURE — TORNEIO 2</h1>
-  <div class="sub" id="conn">🟡 Conectando ao Admin P2P...</div>
-  <button id="unlock" onclick="unlockAudio()">🔊 Clique aqui para liberar o áudio da call</button>
+<header>
+  <div class="logo-row">
+    <div class="logo-icon" aria-hidden="true">⚔</div>
+    <h1>AUTISTOS ADVENTURE 2</h1>
+  </div>
+  <div class="subtitle">Temporada 3 — Transmissão Ao Vivo</div>
+</header>
 
-  <div class="banner" id="banner">Aguardando transmissão do Admin...</div>
-  <div class="grid" id="bracket"></div>
+<div class="status-bar" role="status" aria-live="polite">
+  <div class="status-indicator" id="connStatus">
+    <span class="status-dot connecting" id="statusDot"></span>
+    <span id="connText">🟡 Conectando ao Admin P2P…</span>
+  </div>
+  <div class="room-id" id="roomId"></div>
+</div>
+
+<div class="audio-unlock" id="audioUnlock" role="dialog" aria-label="Liberar áudio da transmissão">
+  <button class="audio-unlock-btn" id="unlockBtn" onclick="unlockAudio()">
+    <span class="audio-unlock-icon">🔊</span> Clique para liberar áudio da call e narração
+  </button>
+</div>
+
+<div class="banner" id="banner" aria-live="polite" aria-atomic="true">
+  <div class="banner-content">Aguardando transmissão do Admin…</div>
+</div>
+
+<section class="bracket-section" aria-label="Chaveamento do torneio">
+  <div class="bracket-header">
+    <h2 class="bracket-title">Chaveamento</h2>
+    <div class="bracket-controls">
+      <button class="control-btn" onclick="toggleCompact()" aria-pressed="false">
+        <span id="compactIcon">◱</span> <span id="compactText">Compacto</span>
+      </button>
+      <button class="control-btn" onclick="copyRoomLink()">
+        🔗 Copiar Link
+      </button>
+    </div>
+  </div>
+  <div class="bracket-grid" id="bracket" role="list"></div>
+  <div class="empty-bracket" id="emptyState" hidden>
+    <div class="empty-bracket-icon">🏟️</div>
+    <div class="empty-bracket-text">Nenhuma luta definida</div>
+    <div class="empty-bracket-sub">O Admin configurará o chaveamento em breve</div>
+  </div>
+</section>
+
+<div class="sfx-toast" id="sfxToast" role="status" aria-live="polite" hidden>
+  <span id="sfxIcon"></span>
+  <span id="sfxLabel"></span>
+</div>
+
+<footer>
+  Autistos Adventure 2 · Temporada 3 — Powered by PeerJS P2P
+</footer>
 
 <script>
+/* ==================== CONFIG ==================== */
 const ROOM_ID = new URLSearchParams(location.search).get('room') || 'autistosadventure-migph';
+const PHASE_LABELS = { Q: 'Quartas', S: 'Semis', F: 'Final' };
+const FIGHTER_EMOJIS = {
+  'Pedrin': '🎮', 'Kasane Teto': '🎤', 'Steve': '⛏️', 'Knuckles': '🥊',
+  'Henrique': '🧪', 'Otávio': '🕷️', 'Pedro 2': '👑', 'Susie': '🗡️',
+  'A definir': '❓'
+};
+
+const SFX_CONFIG = {
+  hit:    { icon: '💥', label: 'Soco' },
+  boom:   { icon: '💣', label: 'Explosão' },
+  powerup:{ icon: '⚡', label: 'Henshin' },
+  ko:     { icon: '🔔', label: 'K.O.' },
+  fanfare:{ icon: '🏆', label: 'Vitória' },
+  glitch: { icon: '📺', label: 'Glitch' }
+};
+
+/* ==================== STATE ==================== */
+let peer = null;
+let conn = null;
 let retryTimer = null;
 let audioCtx = null;
+let voiceReady = false;
+let synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+let voices = [];
+let ttsConfig = { on: true, voice: '', rate: 1, pitch: 1, vol: 1 };
+let speechQueue = [];
+let currentUtterance = null;
+let watchdogTimer = null;
+let lastMessage = null;
+let isCompact = false;
 
-const synth = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? window.speechSynthesis : null;
+/* ==================== DOM HELPERS ==================== */
 const $ = id => document.getElementById(id);
-let voiceReady = false, link = null, cfg = { on: true, voice: '', rate: 1, pitch: 1, vol: 1 }, queue = [], current = null, watchdog = null, lastMessage = null;
+const $$ = sel => document.querySelectorAll(sel);
 
-function report() {
-  if (!link || !link.open) return;
-  const voices = synth ? synth.getVoices().filter(v => /^pt[-_]BR/i.test(v.lang)).map(v => ({ id: v.voiceURI, name: v.name })) : [];
-  link.send({ type: 'tela', ready: voiceReady, tts: !!synth, voices });
+function setStatus(state, text) {
+  const dot = $('statusDot');
+  const txt = $('connText');
+  dot.className = 'status-dot ' + state;
+  txt.textContent = text;
 }
+function setRoomId() { $('roomId').textContent = 'Sala: ' + ROOM_ID; }
+
+/* ==================== TTS ==================== */
+function loadVoices() {
+  if (!synth) return;
+  voices = synth.getVoices().filter(v => /^pt[-_]BR/i.test(v.lang));
+  reportTelaReady();
+}
+
+function reportTelaReady() {
+  if (!conn || !conn.open) return;
+  conn.send({
+    type: 'tela',
+    ready: voiceReady,
+    tts: !!synth,
+    voices: voices.map(v => ({ id: v.voiceURI, name: v.name }))
+  });
+}
+
 function speak(text) {
-  if (!synth || !voiceReady || !cfg.on) return;
+  if (!synth || !voiceReady || !ttsConfig.on) return;
   const clean = String(text).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim();
   if (!clean) return;
-  queue.push(clean);
-  if (queue.length > 3) queue.shift();
-  nextSpeech();
+  speechQueue.push(clean);
+  if (speechQueue.length > 5) speechQueue.shift();
+  processQueue();
 }
-function nextSpeech() {
-  if (current || !queue.length) return;
-  const u = new SpeechSynthesisUtterance(queue.shift());
-  const voice = synth.getVoices().find(v => v.voiceURI === cfg.voice);
+
+function processQueue() {
+  if (currentUtterance || !speechQueue.length) return;
+  const text = speechQueue.shift();
+  const u = new SpeechSynthesisUtterance(text);
   u.lang = 'pt-BR';
+  const voice = voices.find(v => v.voiceURI === ttsConfig.voice);
   if (voice) u.voice = voice;
-  u.rate = cfg.rate;
-  u.pitch = cfg.pitch;
-  u.volume = cfg.vol;
+  u.rate = ttsConfig.rate;
+  u.pitch = ttsConfig.pitch;
+  u.volume = ttsConfig.vol;
+
   const done = () => {
-    if (current !== u) return;
-    clearTimeout(watchdog);
-    current = null;
-    nextSpeech();
+    if (currentUtterance !== u) return;
+    clearTimeout(watchdogTimer);
+    currentUtterance = null;
+    processQueue();
   };
   u.onend = u.onerror = done;
-  current = u;
-  watchdog = setTimeout(() => { synth.cancel(); done(); }, 5000 + u.text.length * 120 / u.rate);
+  currentUtterance = u;
+  watchdogTimer = setTimeout(() => { synth.cancel(); done(); }, 5000 + u.text.length * 120 / u.rate);
   synth.speak(u);
 }
-function stopSpeech() {
-  queue = []; current = null; clearTimeout(watchdog); synth.cancel();
-}
-if (synth) synth.onvoiceschanged = report;
 
+function stopSpeech() {
+  speechQueue = [];
+  currentUtterance = null;
+  clearTimeout(watchdogTimer);
+  if (synth) synth.cancel();
+}
+
+if (synth) {
+  synth.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+
+/* ==================== AUDIO / SFX ==================== */
 function unlockAudio() {
   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  document.getElementById('unlock').style.display = 'none';
+  audioCtx.resume();
+  $('unlockBtn').style.display = 'none';
+  $('audioUnlock').classList.remove('visible');
   if (synth) {
     voiceReady = true;
-    speak('Áudio liberado.');
+    speak('Áudio liberado. Narração ativada.');
   }
-  report();
+  reportTelaReady();
 }
 
 function playSfx(type, vol = 1) {
   if (!audioCtx) return;
+  const cfg = SFX_CONFIG[type];
+  showSfxToast(type, cfg);
   const o = audioCtx.createOscillator();
   const g = audioCtx.createGain();
   const v = audioCtx.createGain();
   v.gain.value = vol;
   o.connect(g); g.connect(v); v.connect(audioCtx.destination);
   const now = audioCtx.currentTime;
-  if (type === 'hit') {
-    o.type='square'; o.frequency.setValueAtTime(190,now); o.frequency.exponentialRampToValueAtTime(45,now+0.12);
-    g.gain.setValueAtTime(0.3,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.12); o.start(now); o.stop(now+0.12);
-  } else if (type === 'boom') {
-    o.type='sawtooth'; o.frequency.setValueAtTime(95,now); o.frequency.exponentialRampToValueAtTime(20,now+0.45);
-    g.gain.setValueAtTime(0.4,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.45); o.start(now); o.stop(now+0.45);
-  } else if (type === 'powerup') {
-    o.type='triangle'; o.frequency.setValueAtTime(260,now); o.frequency.exponentialRampToValueAtTime(880,now+0.32);
-    g.gain.setValueAtTime(0.25,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.32); o.start(now); o.stop(now+0.32);
-  } else if (type === 'ko' || type === 'fanfare') {
-    o.type='square'; o.frequency.setValueAtTime(523,now); o.frequency.setValueAtTime(659,now+0.1); o.frequency.setValueAtTime(784,now+0.2);
-    g.gain.setValueAtTime(0.25,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.5); o.start(now); o.stop(now+0.5);
-  } else if (type === 'glitch') {
-    o.type='sawtooth';
-    for (let i=0;i<12;i++) o.frequency.setValueAtTime(60+Math.random()*1500, now+i*0.05);
-    g.gain.setValueAtTime(0.25,now); g.gain.exponentialRampToValueAtTime(0.01,now+0.6); o.start(now); o.stop(now+0.6);
+
+  switch (type) {
+    case 'hit':
+      o.type = 'square';
+      o.frequency.setValueAtTime(190, now);
+      o.frequency.exponentialRampToValueAtTime(45, now + 0.12);
+      g.gain.setValueAtTime(0.3, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+      o.start(now); o.stop(now + 0.12);
+      break;
+    case 'boom':
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(95, now);
+      o.frequency.exponentialRampToValueAtTime(20, now + 0.45);
+      g.gain.setValueAtTime(0.4, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+      o.start(now); o.stop(now + 0.45);
+      break;
+    case 'powerup':
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(260, now);
+      o.frequency.exponentialRampToValueAtTime(880, now + 0.32);
+      g.gain.setValueAtTime(0.25, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+      o.start(now); o.stop(now + 0.32);
+      break;
+    case 'ko':
+    case 'fanfare':
+      o.type = 'square';
+      o.frequency.setValueAtTime(523, now);
+      o.frequency.setValueAtTime(659, now + 0.1);
+      o.frequency.setValueAtTime(784, now + 0.2);
+      g.gain.setValueAtTime(0.25, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+      o.start(now); o.stop(now + 0.5);
+      break;
+    case 'glitch':
+      o.type = 'sawtooth';
+      for (let i = 0; i < 12; i++) {
+        o.frequency.setValueAtTime(60 + Math.random() * 1500, now + i * 0.05);
+      }
+      g.gain.setValueAtTime(0.25, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+      o.start(now); o.stop(now + 0.6);
+      break;
   }
 }
 
-function retry(peer, el, text) {
-  if (retryTimer) return;
-  document.getElementById(el).textContent = text;
-  retryTimer = setTimeout(() => { retryTimer = null; peer.destroy(); connect(); }, 3000);
+function showSfxToast(type, cfg) {
+  const toast = $('sfxToast');
+  const icon = $('sfxIcon');
+  const label = $('sfxLabel');
+  icon.textContent = cfg.icon;
+  label.textContent = cfg.label;
+  toast.className = 'sfx-toast show ' + type;
+  toast.hidden = false;
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.hidden = true, 300);
+  }, 1200);
 }
 
-function connect() {
-  const peer = new Peer();
-  let firstState = true;
-  peer.on('error', () => retry(peer, 'conn', '🟡 Admin offline. Tentando de novo...'));
-  peer.on('open', () => {
-    const conn = peer.connect(ROOM_ID);
-    conn.on('close', () => retry(peer, 'conn', '🔴 Admin desconectado. Reconectando...'));
-    conn.on('open', () => {
-      link = conn;
-      report();
-      document.getElementById('conn').textContent = '🟢 Conectado ao vivo via P2P';
-    });
-    conn.on('data', data => {
-      if (data.type === 'state') {
-        const message = data.payload.message;
-        document.getElementById('banner').textContent = message;
-        if (!firstState && message !== lastMessage) speak(message);
-        lastMessage = message;
-        firstState = false;
-        const box = document.getElementById('bracket');
-        box.innerHTML = '';
-        data.payload.matches.forEach(m => {
-          box.innerHTML += `
-            <div class="match">
-              <h3>${m.id}</h3>
-              <div class="vs">${m.a} <span style="color:#64748b">vs</span> ${m.b}</div>
-              <div class="winner">${m.winner ? '🏆 ' + m.winner : 'Em andamento'}</div>
-            </div>
-          `;
-        });
-      }
-      if (data.type === 'tts') { cfg = { ...cfg, ...data.cfg }; if (!cfg.on && synth) stopSpeech(); }
-      if (data.type === 'say') speak(data.text);
-      if (data.type === 'hush' && synth) stopSpeech();
-      if (data.type === 'sfx') playSfx(data.name, data.vol);
-    });
+/* ==================== BRACKET RENDERING ==================== */
+function renderBracket(matches) {
+  const grid = $('bracket');
+  const empty = $('emptyState');
+  if (!matches || !matches.length) {
+    grid.innerHTML = '';
+    empty.hidden = false;
+    return;
+  }
+  empty.hidden = true;
+  grid.innerHTML = '';
+  matches.forEach((m, idx) => {
+    const card = document.createElement('article');
+    card.className = 'match-card' + (m.winner ? ' completed' : '') + (m.isCurrent ? ' current' : '');
+    card.style.animationDelay = (0.25 + idx * 0.05) + 's';
+    card.setAttribute('role', 'listitem');
+
+    const phaseKey = m.id[0];
+    const phaseLabel = PHASE_LABELS[phaseKey] || 'Extra';
+    const phaseClass = phaseKey === 'S' ? 'semi' : phaseKey === 'F' ? 'final' : '';
+
+    const fighterA = m.a || 'A definir';
+    const fighterB = m.b || 'A definir';
+    const emojiA = FIGHTER_EMOJIS[fighterA] || '👤';
+    const emojiB = FIGHTER_EMOJIS[fighterB] || '👤';
+    const winnerName = m.winner || '';
+    const isAWinner = winnerName === fighterA;
+    const isBWinner = winnerName === fighterB;
+
+    card.innerHTML = `
+      <div class="match-header">
+        <span class="match-id">${m.id}</span>
+        <span class="match-phase ${phaseClass}">${phaseLabel}</span>
+      </div>
+      <div class="match-vs">
+        <div class="fighter ${isAWinner ? 'winner' : ''}">
+          <span class="fighter-name">${fighterA}</span>
+          <div class="fighter-avatar" aria-hidden="true">${emojiA}</div>
+        </div>
+        <span class="vs-divider" aria-hidden="true">VS</span>
+        <div class="fighter ${isBWinner ? 'winner' : ''}">
+          <span class="fighter-name">${fighterB}</span>
+          <div class="fighter-avatar" aria-hidden="true">${emojiB}</div>
+        </div>
+      </div>
+      ${m.winner ? `
+        <div class="match-winner">
+          <span class="winner-badge">Vencedor: ${m.winner}</span>
+        </div>
+      ` : '<div class="match-winner" style="min-height: 38px;"></div>'}
+    `;
+    grid.appendChild(card);
   });
 }
+
+/* ==================== PEERJS CONNECTION ==================== */
+function connect() {
+  if (retryTimer) return;
+  const p = new Peer();
+  peer = p;
+
+  p.on('error', err => {
+    if (err.type === 'unavailable-id') {
+      setStatus('disconnected', '🔴 ID da sala em uso. Tentando reconectar…');
+    } else {
+      setStatus('disconnected', '🔴 Erro: ' + err.message);
+    }
+    scheduleRetry(p);
+  });
+
+  p.on('open', () => {
+    const c = p.connect(ROOM_ID, { reliable: true });
+    c.on('open', () => {
+      conn = c;
+      setStatus('connected', '🟢 Conectado ao vivo via P2P');
+      reportTelaReady();
+      requestFullState();
+    });
+    c.on('close', () => {
+      setStatus('disconnected', '🔴 Admin desconectado. Reconectando…');
+      scheduleRetry(p);
+    });
+    c.on('data', handleData);
+    c.on('error', err => {
+      console.warn('Connection error:', err);
+      scheduleRetry(p);
+    });
+  });
+
+  p.on('disconnected', () => {
+    setStatus('connecting', '🟡 Desconectado do servidor. Reconectando…');
+    scheduleRetry(p);
+  });
+}
+
+function scheduleRetry(p) {
+  if (retryTimer) return;
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    p.destroy();
+    connect();
+  }, 3000);
+}
+
+function requestFullState() {
+  if (conn && conn.open) conn.send({ type: 'requestState' });
+}
+
+function handleData(data) {
+  if (!data || !data.type) return;
+  switch (data.type) {
+    case 'state':
+      updateBanner(data.payload.message);
+      if (!lastMessage || data.payload.message !== lastMessage) {
+        speak(data.payload.message);
+      }
+      lastMessage = data.payload.message;
+      renderBracket(data.payload.matches);
+      break;
+    case 'tts':
+      ttsConfig = { ...ttsConfig, ...data.cfg };
+      if (!ttsConfig.on) stopSpeech();
+      break;
+    case 'say':
+      speak(data.text);
+      break;
+    case 'hush':
+      stopSpeech();
+      break;
+    case 'sfx':
+      playSfx(data.name, data.vol);
+      break;
+    case 'fullState':
+      updateBanner(data.message);
+      lastMessage = data.message;
+      renderBracket(data.matches);
+      ttsConfig = { ...ttsConfig, ...data.tts };
+      break;
+  }
+}
+
+function updateBanner(message) {
+  const banner = $('banner');
+  const content = banner.querySelector('.banner-content');
+  banner.classList.add('updating');
+  content.textContent = message;
+  setTimeout(() => banner.classList.remove('updating'), 300);
+}
+
+/* ==================== UI HELPERS ==================== */
+function toggleCompact() {
+  isCompact = !isCompact;
+  $('compactIcon').textContent = isCompact ? '◱' : '◱';
+  $('compactText').textContent = isCompact ? 'Expandido' : 'Compacto';
+  document.body.classList.toggle('compact-mode', isCompact);
+}
+
+function copyRoomLink() {
+  const url = location.origin + location.pathname + '?room=' + encodeURIComponent(ROOM_ID);
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = event.target.closest('button');
+    const original = btn.innerHTML;
+    btn.innerHTML = '✅ Copiado!';
+    setTimeout(() => btn.innerHTML = original, 1500);
+  });
+}
+
+/* ==================== INIT ==================== */
+setRoomId();
 connect();
+
+// Keyboard shortcut: Space to unlock audio
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space' && $('audioUnlock').classList.contains('visible')) {
+    unlockAudio();
+  }
+});
+
+// Handle visibility change to resume audio
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+});
 </script>
 </body>
 </html>
