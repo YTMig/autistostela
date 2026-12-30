@@ -18,6 +18,15 @@
   .vs { font-size: 1.05rem; font-weight: 600; }
   .winner { margin-top: 10px; color: #4ade80; font-weight: bold; font-size: 1rem; }
   [hidden] { display: none !important; }
+  #match { max-width: 800px; margin: 0 auto 20px; text-align: center; }
+  #matchPhase { color: #94a3b8; margin-bottom: 8px; }
+  #matchHud { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fighter { background: #1e293b; border: 3px solid #334155; border-radius: 10px; padding: 12px; overflow-wrap: anywhere; }
+  .fighter.turn { border-color: #facc15; }
+  .hp { height: 18px; background: #7f1d1d; border-radius: 4px; margin: 8px 0; overflow: hidden; }
+  .hp div { height: 100%; background: #facc15; transition: width .4s; }
+  #matchLog { background: #000; border: 3px solid #f8fafc; color: #f8fafc; padding: 14px; margin-top: 12px; font: 18px "Courier New", monospace; text-align: left; white-space: pre-wrap; }
+  #matchFx { position: fixed; inset: 0; display: grid; place-items: center; background: #000c; color: #facc15; font-size: clamp(32px, 9vw, 80px); font-weight: bold; pointer-events: none; z-index: 5; }
 </style>
 </head>
 <body>
@@ -25,7 +34,13 @@
   <div class="sub" id="conn">🟡 Conectando ao Admin P2P...</div>
   <button id="unlock" onclick="unlockAudio()">🔊 Clique aqui para liberar o áudio da call</button>
 
+  <div id="matchFx" hidden></div>
   <div class="banner" id="banner">Aguardando transmissão do Admin...</div>
+  <section id="match" hidden>
+    <div id="matchPhase"></div>
+    <div id="matchHud"></div>
+    <div id="matchLog"></div>
+  </section>
   <div class="grid" id="bracket"></div>
 
 <script>
@@ -75,6 +90,43 @@ function stopSpeech() {
 }
 if (synth) synth.onvoiceschanged = report;
 
+let fxSeq = null, boxSeq = null, dodging = null, dodgeTimer = null, fight = null;
+function renderMatch() {
+  $('match').hidden = !fight;
+  if (!fight) return;
+  $('matchPhase').textContent = fight.phase + (fight.locked ? ' · comandos travados' : '');
+  $('matchHud').textContent = '';
+  [fight.a, fight.b].forEach((name, i) => {
+    const card = document.createElement('div');
+    card.className = 'fighter' + (fight.turn === i && !fight.winner ? ' turn' : '');
+    card.innerHTML = '<b></b><div class="hp"><div></div></div><span></span>';
+    card.querySelector('b').textContent = name + (fight.players && fight.players[i] ? ` (${fight.players[i]})` : '');
+    card.querySelector('.hp div').style.width = 100 * fight.hp[i] / fight.max + '%';
+    card.querySelector('span').textContent = `HP ${fight.hp[i]}/${fight.max}`;
+    $('matchHud').append(card);
+  });
+  let text = fight.winner ? `🏆 ${fight.winner} VENCEU!` : fight.log;
+  if (dodging !== null && !fight.winner) text += `\n❤ ${dodging ? fight.b : fight.a} está desviando...`;
+  $('matchLog').textContent = text;
+}
+function showMatch(next, first) {
+  fight = next;
+  const fx = fight && fight.fx, box = fight && fight.box;
+  if (!first && fx && fx.seq !== fxSeq) {
+    $('matchFx').textContent = fx.name;
+    $('matchFx').hidden = false;
+    setTimeout(() => $('matchFx').hidden = true, 1500);
+  }
+  if (!first && box && box.seq !== boxSeq) {
+    dodging = box.side;
+    clearTimeout(dodgeTimer);
+    dodgeTimer = setTimeout(() => { dodging = null; renderMatch(); }, 6000);
+  }
+  fxSeq = fx ? fx.seq : null;
+  boxSeq = box ? box.seq : null;
+  renderMatch();
+}
+
 function unlockAudio() {
   audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   document.getElementById('unlock').style.display = 'none';
@@ -120,7 +172,7 @@ function retry(peer, el, text) {
 
 function connect() {
   const peer = new Peer();
-  let firstState = true;
+  let firstState = true, firstMatch = true;
   peer.on('error', () => retry(peer, 'conn', '🟡 Admin offline. Tentando de novo...'));
   peer.on('open', () => {
     const conn = peer.connect(ROOM_ID);
@@ -152,6 +204,7 @@ function connect() {
       if (data.type === 'tts') { cfg = { ...cfg, ...data.cfg }; if (!cfg.on && synth) stopSpeech(); }
       if (data.type === 'say') speak(data.text);
       if (data.type === 'hush' && synth) stopSpeech();
+      if (data.type === 'arena') { showMatch(data.fight, firstMatch); firstMatch = false; }
       if (data.type === 'sfx') playSfx(data.name, data.vol);
     });
   });
